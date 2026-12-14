@@ -1,0 +1,3913 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Brain Training" />
+  <meta name="theme-color" content="#0284c7" />
+  <title>Jackson's Daily Brain Training</title>
+
+  <!-- Embedded SVG App Icon for iPad Home Screen -->
+  <link
+    rel="apple-touch-icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='100%25' stop-color='%236366f1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23g)'/%3E%3Ccircle cx='256' cy='256' r='190' fill='rgba(255,255,255,0.16)'/%3E%3Ctext x='256' y='285' font-size='210' text-anchor='middle'%3E%F0%9F%A7%A0%3C/text%3E%3Ctext x='385' y='155' font-size='95' text-anchor='middle'%3E%E2%AD%90%3C/text%3E%3C/svg%3E"
+  />
+  <!-- PWA Web App Manifest via Data URI -->
+  <link
+    rel="manifest"
+    href="data:application/manifest+json,%7B%22name%22%3A%22Jackson's%20Daily%20Brain%20Training%22%2C%22short_name%22%3A%22Brain%20Training%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23e0f2fe%22%2C%22theme_color%22%3A%22%230284c7%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%2520viewBox%3D'0%25200%2520512%2520512'%253E%253Crect%2520width%3D'512'%2520height%3D'512'%2520rx%3D'112'%2520fill%3D'%25230284c7'%2F%253E%253Ctext%2520x%3D'256'%2520y%3D'310'%2520font-size%3D'240'%2520text-anchor%3D'middle'%253E%25F0%259F%25A7%25A0%253C%2Ftext%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D"
+  />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --font-display: 'Fredoka', cursive, sans-serif;
+      --font-body: 'Nunito', sans-serif;
+    }
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: linear-gradient(135deg, #e0f2fe 0%, #fef9c3 50%, #fce7f3 100%);
+      min-height: 100vh;
+      color: #1e293b;
+      overflow-x: hidden;
+      -webkit-user-select: none;
+      user-select: none;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: calc(2.5rem + env(safe-area-inset-bottom));
+    }
+
+    input, textarea, select {
+      -webkit-user-select: text;
+      user-select: text;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: var(--font-display);
+    }
+
+    /* Tactile iPad-friendly 3D Buttons (min 52px touch height for primary controls) */
+    .btn-3d {
+      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.12s ease;
+      cursor: pointer;
+    }
+    .btn-3d:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.2) !important;
+    }
+    .btn-3d:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-blue {
+      background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+      box-shadow: 0 6px 0 #0369a1;
+      color: white;
+    }
+    .btn-green {
+      background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%);
+      box-shadow: 0 6px 0 #15803d;
+      color: white;
+    }
+    .btn-amber {
+      background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%);
+      box-shadow: 0 6px 0 #b45309;
+      color: white;
+    }
+    .btn-purple {
+      background: linear-gradient(180deg, #c084fc 0%, #9333ea 100%);
+      box-shadow: 0 6px 0 #7e22ce;
+      color: white;
+    }
+    .btn-pink {
+      background: linear-gradient(180deg, #f472b6 0%, #db2777 100%);
+      box-shadow: 0 6px 0 #be185d;
+      color: white;
+    }
+    .btn-white {
+      background: #ffffff;
+      box-shadow: 0 5px 0 #cbd5e1;
+      border: 2px solid #e2e8f0;
+      color: #1e293b;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(2deg); }
+    }
+    .animate-float {
+      animation: floatSlow 3.5s ease-in-out infinite;
+    }
+
+    @keyframes gentleShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+    .animate-shake {
+      animation: gentleShake 0.45s ease-in-out;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.8); opacity: 0; }
+      70% { transform: scale(1.04); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.32s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes starGlow {
+      0%, 100% { filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.7)); transform: scale(1); }
+      50% { filter: drop-shadow(0 0 14px rgba(250, 204, 21, 1)); transform: scale(1.08); }
+    }
+    .star-glow {
+      animation: starGlow 2.4s ease-in-out infinite;
+    }
+
+    @keyframes starBurstPop {
+      0% { transform: scale(0.4) rotate(-12deg); opacity: 0; }
+      60% { transform: scale(1.12) rotate(4deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    .animate-star-burst {
+      animation: starBurstPop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes orbitSparkle {
+      0%, 100% { transform: scale(1) translateY(0); opacity: 0.9; }
+      50% { transform: scale(1.35) translateY(-6px); opacity: 1; }
+    }
+    .animate-sparkle {
+      animation: orbitSparkle 1.4s ease-in-out infinite;
+    }
+
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+  <div id="app" class="max-w-4xl mx-auto px-3 sm:px-5 py-4 space-y-5"></div>
+
+  <script>
+    /*
+     * ============================================================================
+     * Key Enhancements:
+     * - Full iPad Safari compatibility: touch-action: manipulation, PWA icons,
+     *   first-tap speechSynthesis audio unlock, en-GB voice selector, and
+     *   "Slowly 🐢" phonics/syllable pronunciation button.
+     * - Anti-repeat memory (`recentMathsSignatures` & `recentSpellingWords`)
+     *   so consecutive days deliver genuinely fresh prompts and words.
+     * - Smooth 5-level Maths Hero progression from counting & bonds to 10/20,
+     *   missing numbers, visual equal groups/sharing ("3 bags of 2 apples"),
+     *   and formal multiplication & division (2s, 5s, 10s).
+     * - Strict separation of Daily Star Challenge (5 stars once per day) vs.
+     *   "Extra Practice (For Fun!)" mode.
+     * - Custom Parent PIN + JSON Export/Copy/Restore progress backup.
+     */
+
+    const STORAGE_KEY = 'jacksons_brain_training_v2';
+
+    // ----------------------------------------------------------------------------
+    // 1. CURRICULUM & REWARDS DATA (UK English & Reception / Year 1-2 Progression)
+    // ----------------------------------------------------------------------------
+    const MATHS_LEVEL_INFO = {
+      1: {
+        name: 'Level 1: Starter Explorer',
+        desc: 'Counting objects up to 15, number bonds to 10 & easy sums within 10'
+      },
+      2: {
+        name: 'Level 2: Rising Star',
+        desc: 'Number bonds to 10 & 20, addition & subtraction within 20 with number line'
+      },
+      3: {
+        name: 'Level 3: Number Ninja',
+        desc: 'Missing-number equations (e.g. 7 + ? = 12, 15 - ? = 9) with part-whole helpers'
+      },
+      4: {
+        name: 'Level 4: Equal Groups Bridge',
+        desc: 'Visual equal groups & sharing ("3 bags of 2 apples", "Share 8 sweets between 2 plates")'
+      },
+      5: {
+        name: 'Level 5: Times & Divide Hero',
+        desc: 'Multiplication (2s, 5s, 10s) and simple division with visual array helpers'
+      },
+      6: { name: 'Level 6: Times Table Master', desc: 'All times tables to 12 and matching division facts (Year 3–4)' },
+      7: { name: 'Level 7: Number Explorer', desc: '2-digit × 1-digit, 3-digit add/subtract, unit fractions of amounts (Year 4–5)' },
+      8: { name: 'Level 8: Problem Solver', desc: 'Percentages (10/20/25/50%), 2-digit × 2-digit, two-step problems, fractions of amounts (Year 5–6)' },
+      9: { name: 'Level 9: Secondary Starter', desc: 'BIDMAS, algebra (find x), harder percentages and ratio (Year 6–7)' }
+    };
+
+    const SPELLING_LEVEL_INFO = {
+      1: {
+        name: 'Level 1: Phonics Starter',
+        desc: 'Simple CVC phonics (cat, dog, sun, fish, ship) & Reception tricky words (the, said, was)'
+      },
+      2: {
+        name: 'Level 2: Tricky & Digraphs',
+        desc: 'Digraphs (ch, th, ng, ee, oo) & Year 1 tricky words (you, they, some, come)'
+      },
+      3: {
+        name: 'Level 3: Blend Builder',
+        desc: 'Consonant blends (frog, clap, jump, swim) & everyday story words'
+      },
+      4: {
+        name: 'Level 4: Split Digraph Star',
+        desc: 'Magic-e / split digraphs (cake, bike, home) & longer Year 1/2 words'
+      },
+      5: {
+        name: 'Level 5: Word Champion',
+        desc: 'Big adventure words (planet, rocket, dinosaur, treasure)'
+      },
+      6: { name: 'Level 6: Year 3–4 Words', desc: 'Statutory spellings such as because, favourite, library, weight' },
+      7: { name: 'Level 7: Year 5–6 Words', desc: 'Trickier words such as necessary, environment, definitely' },
+      8: { name: 'Level 8: Year 7 Words', desc: 'Secondary starters such as rhythm, guarantee, temperature' }
+    };
+
+    const DEFAULT_SPELLING_WORDS = {
+      1: [
+        { word: 'cat', emoji: '🐱', phonics: 'c - a - t', clue: 'A furry pet that purrs and says meow!', sentence: 'The soft cat sat on the mat.' },
+        { word: 'dog', emoji: '🐶', phonics: 'd - o - g', clue: 'A friendly pet that wags its tail and barks!', sentence: 'The happy dog chased the red ball.' },
+        { word: 'sun', emoji: '☀️', phonics: 's - u - n', clue: 'The bright yellow star that warms our day!', sentence: 'The bright sun shines in the blue sky.' },
+        { word: 'fish', emoji: '🐠', phonics: 'f - i - sh', clue: 'An animal with fins that swims underwater!', sentence: 'The orange fish swam in the pond.' },
+        { word: 'ship', emoji: '🚢', phonics: 'sh - i - p', clue: 'A huge boat that sails across the ocean!', sentence: 'The big ship sailed across the sea.' },
+        { word: 'pig', emoji: '🐷', phonics: 'p - i - g', clue: 'A pink farm animal that says oink!', sentence: 'The little pink pig rolled in the mud.' },
+        { word: 'red', emoji: '🍎', phonics: 'r - e - d', clue: 'The colour of fire engines, strawberries, and apples!', sentence: 'Jackson picked a shiny red apple.' },
+        { word: 'the', emoji: '📖', phonics: 'tricky word: th - e', clue: 'A Reception tricky word used before a noun!', sentence: 'Look at the moon shining tonight.' },
+        { word: 'said', emoji: '🗣️', phonics: 'tricky word: s - ai - d', clue: 'A tricky word meaning spoke: "Hello," he ___.', sentence: 'Mum said it was time for tea.' },
+        { word: 'was', emoji: '🕰️', phonics: 'tricky word: w - a - s', clue: 'A tricky word about the past: Yesterday ___ fun!', sentence: 'It was sunny at the park yesterday.' }
+      ],
+      2: [
+        { word: 'you', emoji: '👉', phonics: 'tricky word: y - ou', clue: 'A tricky word meaning the person I am talking to!', sentence: 'Are you ready for a fun game?' },
+        { word: 'they', emoji: '👫', phonics: 'tricky word: th - ey', clue: 'A tricky word for a group of people: ___ are playing!', sentence: 'They went to the park to play football.' },
+        { word: 'some', emoji: '🍇', phonics: 'tricky word: s - o - m - e', clue: 'A tricky word meaning a few: Would you like ___ grapes?', sentence: 'Jackson shared some yummy snacks.' },
+        { word: 'come', emoji: '👋', phonics: 'tricky word: c - o - m - e', clue: 'A tricky word meaning move closer: Please ___ here!', sentence: 'Come over here and look at this!' },
+        { word: 'chat', emoji: '💬', phonics: 'ch - a - t', clue: 'Having a friendly talk with someone!', sentence: 'We had a nice chat at lunchtime.' },
+        { word: 'ring', emoji: '💍', phonics: 'r - i - ng', clue: 'A shiny circle on a finger, or the sound of a bell!', sentence: 'Did you hear the school bell ring?' },
+        { word: 'tree', emoji: '🌳', phonics: 't - r - ee', clue: 'A tall plant with a wooden trunk and green leaves!', sentence: 'A squirrel climbed up the tall tree.' },
+        { word: 'book', emoji: '📚', phonics: 'b - oo - k', clue: 'You turn its pages to read a story!', sentence: 'Let us read a bedtime book together.' },
+        { word: 'star', emoji: '⭐', phonics: 's - t - ar', clue: 'A twinkling light in the night sky—and what you earn!', sentence: 'You earned a shiny gold star today!' },
+        { word: 'moon', emoji: '🌙', phonics: 'm - oo - n', clue: 'It glows brightly in the dark night sky!', sentence: 'Astronauts flew a rocket to the moon.' }
+      ],
+      3: [
+        { word: 'frog', emoji: '🐸', phonics: 'f - r - o - g', clue: 'A green hopper that says ribbit!', sentence: 'The green frog leaped onto a lily pad.' },
+        { word: 'clap', emoji: '👏', phonics: 'c - l - a - p', clue: 'Hit your hands together to cheer!', sentence: 'Everyone started to clap after the song.' },
+        { word: 'jump', emoji: '🦘', phonics: 'j - u - m - p', clue: 'Push off the ground with both feet into the air!', sentence: 'How high can you jump?' },
+        { word: 'swim', emoji: '🏊', phonics: 's - w - i - m', clue: 'Move through water using your arms and legs!', sentence: 'Ducks love to swim on the lake.' },
+        { word: 'milk', emoji: '🥛', phonics: 'm - i - l - k', clue: 'A cold white drink that goes great with cereal!', sentence: 'I poured cold milk onto my cereal.' },
+        { word: 'tent', emoji: '⛺', phonics: 't - e - n - t', clue: 'A cosy fabric house used when camping!', sentence: 'We slept inside a tent under the stars.' },
+        { word: 'friend', emoji: '🤝', phonics: 'f - r - ie - n - d', clue: 'Someone you love playing and sharing with!', sentence: 'Jackson played games with his best friend.' },
+        { word: 'school', emoji: '🏫', phonics: 's - ch - oo - l', clue: 'The place where you learn and play with classmates!', sentence: 'We walk to school every morning.' },
+        { word: 'where', emoji: '🗺️', phonics: 'wh - ere', clue: 'A question word asking about a place: ___ is my toy?', sentence: 'Where did I put my favourite rocket?' },
+        { word: 'there', emoji: '📍', phonics: 'th - ere', clue: 'In that place over ___!', sentence: 'Look over there by the big oak tree!' }
+      ],
+      4: [
+        { word: 'cake', emoji: '🎂', phonics: 'c - a_e - k', clue: 'A sweet baked treat with candles on your birthday!', sentence: 'We ate delicious chocolate cake at the party.' },
+        { word: 'bike', emoji: '🚲', phonics: 'b - i_e - k', clue: 'It has two wheels, pedals, and handlebars!', sentence: 'Jackson rode his fast bike in the park.' },
+        { word: 'home', emoji: '🏡', phonics: 'h - o_e - m', clue: 'The cosy place where you and your family live!', sentence: 'After a busy day, it feels great to be home.' },
+        { word: 'train', emoji: '🚂', phonics: 't - r - ai - n', clue: 'It rides on railway tracks and goes choo-choo!', sentence: 'The speedy train zoomed down the tracks.' },
+        { word: 'cloud', emoji: '☁️', phonics: 'c - l - ou - d', clue: 'A fluffy white shape floating high in the sky!', sentence: 'That fluffy white cloud looks like a dragon.' },
+        { word: 'tiger', emoji: '🐯', phonics: 't - i - g - er', clue: 'A big wild cat with orange fur and black stripes!', sentence: 'The striped tiger crept through the tall grass.' },
+        { word: 'little', emoji: '🐭', phonics: 'l - i - tt - le', clue: 'Another word for small or tiny!', sentence: 'A little mouse nibbled on the cheese.' },
+        { word: 'people', emoji: '👨‍👩‍👧‍👦', phonics: 'p - eo - p - le', clue: 'More than one person; humans!', sentence: 'Many people cheered at the parade.' },
+        { word: 'looked', emoji: '👀', phonics: 'l - oo - k - ed', clue: 'Used your eyes to see something in the past!', sentence: 'She looked up at the colourful rainbow.' },
+        { word: 'could', emoji: '💪', phonics: 'c - oul - d', clue: 'Was able to do something: He knew he ___ do it!', sentence: 'Jackson knew he could solve the puzzle.' }
+      ],
+      5: [
+        { word: 'planet', emoji: '🪐', phonics: 'p - l - a - n - e - t', clue: 'A huge round world orbiting a star, like Earth or Mars!', sentence: 'Saturn is a giant planet with icy rings.' },
+        { word: 'rocket', emoji: '🚀', phonics: 'r - o - ck - e - t', clue: 'A spaceship that blasts off into outer space!', sentence: 'The silver rocket blasted off to the moon.' },
+        { word: 'dragon', emoji: '🐉', phonics: 'd - r - a - g - o - n', clue: 'A magical winged creature that breathes fire!', sentence: 'The friendly dragon guarded the castle.' },
+        { word: 'jungle', emoji: '🌴', phonics: 'j - u - ng - le', clue: 'A thick tropical forest full of monkeys and parrots!', sentence: 'Colourful parrots flew through the jungle.' },
+        { word: 'magic', emoji: '🪄', phonics: 'm - a - g - i - c', clue: 'Wizards and witches use this to cast spells!', sentence: 'The magician waved his wand to do magic.' },
+        { word: 'rainbow', emoji: '🌈', phonics: 'r - ai - n - b - ow', clue: 'A colourful arch in the sky after rain and sunshine!', sentence: 'Seven bright colours shone in the rainbow.' },
+        { word: 'dinosaur', emoji: '🦖', phonics: 'd - i - n - o - s - aur', clue: 'A giant reptile that lived millions of years ago!', sentence: 'Tyrannosaurus rex was a fierce dinosaur.' },
+        { word: 'elephant', emoji: '🐘', phonics: 'e - l - e - ph - a - n - t', clue: 'A huge grey animal with big ears and a long trunk!', sentence: 'The elephant sprayed water with its trunk.' },
+        { word: 'treasure', emoji: '💎', phonics: 't - r - ea - s - ure', clue: 'Gold coins and jewels hidden in a pirate chest!', sentence: 'The pirates found a chest full of treasure.' },
+        { word: 'adventure', emoji: '🧭', phonics: 'a - d - v - e - n - t - ure', clue: 'An exciting journey full of surprises!', sentence: 'Every day is a brand new adventure!' }
+      ],
+      6: [
+        { word: "because", emoji: "🤔", clue: "A word that gives a reason: I smiled ___ I was happy.", sentence: "I smiled because it was my birthday." },
+        { word: "through", emoji: "🚇", clue: "Going in one side and out the other, like a tunnel.", sentence: "The train went through the tunnel." },
+        { word: "different", emoji: "🔀", clue: "Not the same as something else.", sentence: "My two socks were different colours." },
+        { word: "favourite", emoji: "❤️", clue: "The one you like best of all.", sentence: "Pizza is my favourite food." },
+        { word: "library", emoji: "📚", clue: "A place full of books you can borrow.", sentence: "We borrowed a new book from the library." },
+        { word: "strange", emoji: "👽", clue: "Odd or unusual.", sentence: "We heard a strange noise in the night." },
+        { word: "answer", emoji: "✅", clue: "What you say or write when you are asked a question.", sentence: "Raise your hand if you know the answer." },
+        { word: "weight", emoji: "⚖️", clue: "How heavy something is.", sentence: "The weight of the parcel was two kilograms." }
+      ],
+      7: [
+        { word: "necessary", emoji: "🔑", clue: "Something you really need.", sentence: "It is necessary to wear a seatbelt." },
+        { word: "disappear", emoji: "🎩", clue: "To vanish out of sight.", sentence: "The magician made the rabbit disappear." },
+        { word: "environment", emoji: "🌍", clue: "The world around us: nature, air and water.", sentence: "We must look after our environment." },
+        { word: "government", emoji: "🏛️", clue: "The group of people who run a country.", sentence: "The government made a new law." },
+        { word: "embarrass", emoji: "😳", clue: "To make someone feel shy or silly.", sentence: "Please do not embarrass me in front of my friends." },
+        { word: "separate", emoji: "✂️", clue: "Apart from each other.", sentence: "Put the red and blue pencils in separate pots." },
+        { word: "definitely", emoji: "👍", clue: "Without any doubt.", sentence: "I will definitely be there on time." },
+        { word: "occasion", emoji: "🎉", clue: "A special event or time.", sentence: "Your birthday is a happy occasion." }
+      ],
+      8: [
+        { word: "accommodation", emoji: "🏨", clue: "A place to stay, like a hotel.", sentence: "Our accommodation was right by the beach." },
+        { word: "conscience", emoji: "💭", clue: "The little voice that tells you right from wrong.", sentence: "His conscience told him to be honest." },
+        { word: "guarantee", emoji: "📜", clue: "A promise that something will work.", sentence: "The shop gave a guarantee with the toy." },
+        { word: "persuade", emoji: "🗣️", clue: "To talk someone into doing something.", sentence: "I tried to persuade Dad to get a puppy." },
+        { word: "rhythm", emoji: "🥁", clue: "A regular beat in music.", sentence: "Clap along to the rhythm of the drums." },
+        { word: "sincerely", emoji: "💌", clue: "Meaning it honestly, often at the end of a letter.", sentence: "She thanked him sincerely." },
+        { word: "temperature", emoji: "🌡️", clue: "How hot or cold something is.", sentence: "The temperature dropped below zero." },
+        { word: "vocabulary", emoji: "📖", clue: "All the words you know.", sentence: "Reading builds a bigger vocabulary." }
+      ]
+    };
+
+    const DEFAULT_MILESTONES = [
+      { stars: 5, title: 'First Day Hero', icon: '🌟', reward: 'Pick tonight’s bedtime story' },
+      { stars: 10, title: 'Space Cadet', icon: '🚀', reward: 'Extra sticker sheet & high-five' },
+      { stars: 25, title: 'Super Explorer', icon: '🧭', reward: 'Choose a park or playground trip' },
+      { stars: 50, title: 'Brain Champion', icon: '🏆', reward: 'Special weekend treat choice' },
+      { stars: 100, title: 'Galaxy Legend', icon: '👑', reward: 'Big family celebration & badge!' }
+    ];
+
+    // Live list used everywhere in the app. Rebuilt from parent settings (appState.milestones).
+    let STAR_MILESTONES = [];
+
+    function rebuildMilestones() {
+      let list = Array.isArray(appState.milestones) && appState.milestones.length > 0
+        ? appState.milestones
+        : DEFAULT_MILESTONES.map((m) => ({
+            ...m,
+            // carry over any reward notes saved by the old version of the dashboard
+            reward: (appState.milestoneRewards && appState.milestoneRewards[m.stars]) || m.reward
+          }));
+      STAR_MILESTONES = list
+        .map((m) => ({
+          stars: Math.max(1, parseInt(m.stars, 10) || 1),
+          title: String(m.title || 'Reward'),
+          icon: String(m.icon || '🎁'),
+          reward: String(m.reward || ''),
+          desc: `${m.stars} Stars earned! Amazing work!`,
+          defaultReward: String(m.reward || '')
+        }))
+        .sort((a, b) => a.stars - b.stars);
+    }
+
+    function getMilestoneRewardNote(starsThreshold) {
+      const found = STAR_MILESTONES.find((m) => m.stars === starsThreshold);
+      return found ? found.reward : '';
+    }
+
+    function getNextMilestoneProgress() {
+      const currentStars = appState.stars || 0;
+      const next = STAR_MILESTONES.find((m) => currentStars < m.stars);
+      if (!next) {
+        const top = STAR_MILESTONES[STAR_MILESTONES.length - 1];
+        return {
+          completedAll: true,
+          currentStars,
+          targetStars: top.stars,
+          prevStars: 0,
+          remaining: 0,
+          pct: 100,
+          milestone: top
+        };
+      }
+      const idx = STAR_MILESTONES.indexOf(next);
+      const prevStars = idx > 0 ? STAR_MILESTONES[idx - 1].stars : 0;
+      const span = Math.max(1, next.stars - prevStars);
+      const earnedInSpan = Math.max(0, Math.min(span, currentStars - prevStars));
+      const pct = Math.round((earnedInSpan / span) * 100);
+      return {
+        completedAll: false,
+        currentStars,
+        targetStars: next.stars,
+        prevStars,
+        remaining: Math.max(0, next.stars - currentStars),
+        pct,
+        milestone: next
+      };
+    }
+
+    // ----------------------------------------------------------------------------
+    // 2. SEEDED RANDOM & DATE HELPERS
+    // ----------------------------------------------------------------------------
+    function getRealTodayISO() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function addDaysToISO(isoStr, days) {
+      const [y, m, d] = isoStr.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      dt.setDate(dt.getDate() + days);
+      const ny = dt.getFullYear();
+      const nm = String(dt.getMonth() + 1).padStart(2, '0');
+      const nd = String(dt.getDate()).padStart(2, '0');
+      return `${ny}-${nm}-${nd}`;
+    }
+
+    function formatFriendlyDate(isoStr) {
+      const [y, m, d] = isoStr.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      return dt.toLocaleDateString('en-GB', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
+    }
+
+    function createSeededRandom(seedStr) {
+      let h = 1779033703 ^ seedStr.length;
+      for (let i = 0; i < seedStr.length; i++) {
+        h = Math.imul(h ^ seedStr.charCodeAt(i), 3432918353);
+        h = (h << 13) | (h >>> 19);
+      }
+      return function () {
+        h = Math.imul(h ^ (h >>> 16), 2246822507);
+        h = Math.imul(h ^ (h >>> 13), 3266489909);
+        return ((h ^= h >>> 16) >>> 0) / 4294967296;
+      };
+    }
+
+    function randInt(rng, min, max) {
+      return Math.floor(rng() * (max - min + 1)) + min;
+    }
+
+    function pickOne(rng, arr) {
+      return arr[Math.floor(rng() * arr.length)];
+    }
+
+    function shuffleWithRng(rng, arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(rng() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // ----------------------------------------------------------------------------
+    // 3. DAILY QUESTION & WORD GENERATORS (WITH ANTI-REPEAT MEMORY)
+    // ----------------------------------------------------------------------------
+    const COUNTING_OBJECTS = [
+      { emoji: '🍎', name: 'apples' },
+      { emoji: '⭐', name: 'stars' },
+      { emoji: '🚀', name: 'rockets' },
+      { emoji: '🦕', name: 'dinosaurs' },
+      { emoji: '🍓', name: 'strawberries' },
+      { emoji: '⚽', name: 'footballs' },
+      { emoji: '🎈', name: 'balloons' },
+      { emoji: '🐠', name: 'fish' }
+    ];
+
+    const SHARING_SCENARIOS = [
+      { container: 'bags', itemEmoji: '🍎', itemName: 'apples' },
+      { container: 'plates', itemEmoji: '🍪', itemName: 'biscuits' },
+      { container: 'nests', itemEmoji: '🥚', itemName: 'eggs' },
+      { container: 'boxes', itemEmoji: '⭐', itemName: 'stars' },
+      { container: 'baskets', itemEmoji: '🍓', itemName: 'strawberries' }
+    ];
+
+    function buildUpperMathsCandidate(rng, level, slotIdx) {
+      const mk = (sig, eq, ans, hint, spoken, prompt) => ({
+        signature: `U${level}-${sig}`, type: 'upper',
+        prompt: prompt || 'Work it out in your head or on paper!',
+        spokenPrompt: spoken || eq.replace('×', 'times').replace('÷', 'divided by').replace('= ?', ''),
+        equationDisplay: eq, answer: ans, visual: null, hint
+      });
+      const t = slotIdx % 4;
+      if (level === 6) {
+        const table = pickOne(rng, [3, 4, 6, 7, 8, 9, 11, 12]);
+        const n = randInt(rng, 2, 12);
+        if (t % 2 === 0) return mk(`m${n}x${table}`, `${n} × ${table} = ?`, n * table, `Count in ${table}s, ${n} times. Use a table you know to help!`, null, 'Times Table Challenge!');
+        return mk(`d${n * table}d${table}`, `${n * table} ÷ ${table} = ?`, n, `Think: ${table} times what makes ${n * table}?`, null, 'Division Fact Challenge!');
+      }
+      if (level === 7) {
+        if (t === 0) { const a = randInt(rng, 12, 49), b = randInt(rng, 3, 9); return mk(`x${a}x${b}`, `${a} × ${b} = ?`, a * b, `Split ${a} into tens and ones: ${Math.floor(a / 10) * 10} × ${b} and ${a % 10} × ${b}, then add.`, null, 'Multiply 2-digit by 1-digit!'); }
+        if (t === 1) { const a = randInt(rng, 120, 560), b = randInt(rng, 110, 390); return mk(`a${a}+${b}`, `${a} + ${b} = ?`, a + b, 'Add the ones, then tens, then hundreds. Remember to carry!', null, 'Column Addition!'); }
+        if (t === 2) { const d = pickOne(rng, [2, 3, 4, 5, 10]); const k = randInt(rng, 2, 9); return mk(`f1/${d}of${d * k}`, `1/${d} of ${d * k} = ?`, k, `Share ${d * k} equally into ${d} groups. How many in one group?`, `One ${d === 2 ? 'half' : 'over ' + d} of ${d * k}. What is it?`, 'Fraction of an Amount!'); }
+        const a = randInt(rng, 400, 900), b = randInt(rng, 120, 390); return mk(`s${a}-${b}`, `${a} − ${b} = ?`, a - b, 'Subtract the ones, then tens, then hundreds. Exchange if you need to!', `${a} take away ${b}.`, 'Column Subtraction!');
+      }
+      if (level === 8) {
+        if (t === 0) { const p = pickOne(rng, [10, 20, 25, 50]); const base = 20 * randInt(rng, 2, 15); return mk(`p${p}of${base}`, `${p}% of ${base} = ?`, base * p / 100, p === 50 ? '50% is half.' : p === 25 ? '25% is a quarter: halve, then halve again.' : `10% is ${base / 10}. Use it to find ${p}%.`, `${p} percent of ${base}.`, 'Percentages!'); }
+        if (t === 1) { const a = randInt(rng, 12, 25), b = randInt(rng, 11, 19); return mk(`x${a}x${b}`, `${a} × ${b} = ?`, a * b, `Do ${a} × 10 and ${a} × ${b - 10}, then add them.`, null, 'Long Multiplication!'); }
+        if (t === 2) { const a = randInt(rng, 3, 8), b = randInt(rng, 4, 9), c = randInt(rng, 2, 9); return mk(`w${a}${b}${c}`, `${a} packs of ${b} stickers, give away ${c}. Left? = ?`, a * b - c, `First find ${a} × ${b}, then take away ${c}.`, `There are ${a} packs of ${b} stickers. You give away ${c}. How many are left?`, 'Two-Step Problem!'); }
+        const d = pickOne(rng, [4, 5, 8, 10]); const n = randInt(rng, 2, d - 1); const k = randInt(rng, 2, 6); return mk(`f${n}/${d}of${d * k}`, `${n}/${d} of ${d * k} = ?`, n * k, `Find 1/${d} of ${d * k} first (${k}), then multiply by ${n}.`, `${n} over ${d} of ${d * k}.`, 'Fractions of Amounts!');
+      }
+      if (t === 0) { const a = randInt(rng, 2, 12), b = randInt(rng, 2, 9), c = randInt(rng, 2, 9); return mk(`o${a}${b}${c}`, `${a} + ${b} × ${c} = ?`, a + b * c, 'BIDMAS: multiply before you add!', `${a} plus ${b} times ${c}.`, 'Order of Operations!'); }
+      if (t === 1) { const x = randInt(rng, 2, 12), m = randInt(rng, 2, 6), c = randInt(rng, 1, 15); return mk(`a${m}x${c}=${m * x + c}`, `${m}x + ${c} = ${m * x + c}, so x = ?`, x, `Take away ${c} from both sides, then divide by ${m}.`, `${m} times x plus ${c} equals ${m * x + c}. What is x?`, 'Algebra: Find x!'); }
+      if (t === 2) { const p = pickOne(rng, [5, 15, 30, 35, 75]); const base = 20 * randInt(rng, 2, 12); return mk(`p${p}of${base}`, `${p}% of ${base} = ?`, base * p / 100, `Find 10% (${base / 10}) and 5% (${base / 20}), then build up to ${p}%.`, `${p} percent of ${base}.`, 'Percentages!'); }
+      const a = randInt(rng, 1, 4), b = randInt(rng, a + 1, 6), k = randInt(rng, 2, 8); return mk(`r${a}:${b}x${k}`, `Share ${(a + b) * k} in ratio ${a}:${b}. Bigger share = ?`, b * k, `Total parts = ${a + b}. One part = ${k}. Bigger share = ${b} parts.`, `Share ${(a + b) * k} in the ratio ${a} to ${b}. How many in the bigger share?`, 'Ratio!');
+    }
+
+    function buildSingleMathsCandidate(rng, level, slotIdx) {
+      if (level >= 6) return buildUpperMathsCandidate(rng, level, slotIdx);
+      if (level === 1) {
+        // Level 1: Counting up to 15, Number bonds to 10, Add/Sub within 10
+        const type = slotIdx % 4;
+        if (type === 0) {
+          const count = randInt(rng, 4, 15);
+          const obj = pickOne(rng, COUNTING_OBJECTS);
+          return {
+            signature: `L1-count-${obj.name}-${count}`,
+            type: 'counting',
+            prompt: `How many ${obj.name} can you count?`,
+            spokenPrompt: `How many ${obj.name} can you count? Tap each one as you count!`,
+            equationDisplay: null,
+            answer: count,
+            visual: { kind: 'objects', emoji: obj.emoji, count },
+            hint: `Tap each ${obj.emoji} one by one from left to right. ${
+              count > 10 ? `There are 10 in the top group and ${count - 10} more!` : `Count carefully up to ${count}!`
+            }`
+          };
+        } else if (type === 1) {
+          const a = randInt(rng, 1, 9);
+          const b = 10 - a;
+          return {
+            signature: `L1-bond10-${a}`,
+            type: 'bond10',
+            prompt: `Number Bond to 10! What goes with ${a} to make 10?`,
+            spokenPrompt: `Number bond to 10! ${a} plus what equals 10?`,
+            equationDisplay: `${a} + ? = 10`,
+            answer: b,
+            visual: { kind: 'tenframe', filled: a, total: 10 },
+            hint: `Look at the 10-frame! Count the empty white boxes needed to fill all 10 spaces.`
+          };
+        } else if (type === 2) {
+          const a = randInt(rng, 2, 6);
+          const b = randInt(rng, 1, 10 - a);
+          return {
+            signature: `L1-add10-${a}-${b}`,
+            type: 'add10',
+            prompt: `Add the numbers together:`,
+            spokenPrompt: `What is ${a} plus ${b}?`,
+            equationDisplay: `${a} + ${b} = ?`,
+            answer: a + b,
+            visual: { kind: 'twogroups', a, b, op: '+', emoji: '🔵' },
+            hint: `Start at the bigger number (${Math.max(a, b)}) and count on ${Math.min(a, b)} more!`
+          };
+        } else {
+          const total = randInt(rng, 5, 10);
+          const sub = randInt(rng, 1, total - 1);
+          return {
+            signature: `L1-sub10-${total}-${sub}`,
+            type: 'sub10',
+            prompt: `Take away to find how many are left:`,
+            spokenPrompt: `What is ${total} take away ${sub}?`,
+            equationDisplay: `${total} - ${sub} = ?`,
+            answer: total - sub,
+            visual: { kind: 'takeaway', total, sub, emoji: '🟡' },
+            hint: `Start with ${total} counters, cross out ${sub}, and count how many are left!`
+          };
+        }
+      } else if (level === 2) {
+        // Level 2: Number bonds to 10 & 20, Addition & Subtraction within 20
+        const type = slotIdx % 4;
+        if (type === 0) {
+          const a = randInt(rng, 6, 13);
+          const b = randInt(rng, 3, 20 - a);
+          return {
+            signature: `L2-add20-${a}-${b}`,
+            type: 'add20',
+            prompt: `Add these numbers within 20:`,
+            spokenPrompt: `What is ${a} plus ${b}?`,
+            equationDisplay: `${a} + ${b} = ?`,
+            answer: a + b,
+            visual: { kind: 'numberline', start: a, jump: b, op: '+' },
+            hint: `Put ${a} in your head and hop forward ${b} steps on the number line!`
+          };
+        } else if (type === 1) {
+          const total = randInt(rng, 11, 20);
+          const sub = randInt(rng, 3, 9);
+          return {
+            signature: `L2-sub20-${total}-${sub}`,
+            type: 'sub20',
+            prompt: `Subtract within 20:`,
+            spokenPrompt: `What is ${total} take away ${sub}?`,
+            equationDisplay: `${total} - ${sub} = ?`,
+            answer: total - sub,
+            visual: { kind: 'numberline', start: total, jump: sub, op: '-' },
+            hint: `Start at ${total} on the number line and hop backwards ${sub} spaces.`
+          };
+        } else if (type === 2) {
+          const a = randInt(rng, 7, 18);
+          const b = 20 - a;
+          return {
+            signature: `L2-bond20-${a}`,
+            type: 'bond20',
+            prompt: `Number Bond to 20! What goes with ${a} to make 20?`,
+            spokenPrompt: `Number bond to 20! ${a} plus what equals 20?`,
+            equationDisplay: `${a} + ? = 20`,
+            answer: b,
+            visual: { kind: 'numberline', start: a, jump: b, op: '?', target: 20 },
+            hint: `Count the jumps from ${a} up to 20 on the number line!`
+          };
+        } else {
+          // Bonus Number Bond to 10 speed check
+          const a = randInt(rng, 2, 8);
+          const b = 10 - a;
+          return {
+            signature: `L2-bond10-${a}`,
+            type: 'bond10',
+            prompt: `Quick Number Bond to 10!`,
+            spokenPrompt: `${a} plus what equals 10?`,
+            equationDisplay: `${a} + ? = 10`,
+            answer: b,
+            visual: { kind: 'tenframe', filled: a, total: 10 },
+            hint: `Count the empty spaces in the 10-frame to reach 10.`
+          };
+        }
+      } else if (level === 3) {
+        // Level 3: Missing-Number Equations within 20 (all positions)
+        const mode = slotIdx % 3;
+        if (mode === 0) {
+          // a + ? = sum
+          const a = randInt(rng, 4, 12);
+          const ans = randInt(rng, 3, 20 - a);
+          const sum = a + ans;
+          return {
+            signature: `L3-miss-addR-${a}-${sum}`,
+            type: 'missing',
+            prompt: `Mystery Number! What hides behind the ?`,
+            spokenPrompt: `${a} plus what number equals ${sum}?`,
+            equationDisplay: `${a} + ? = ${sum}`,
+            answer: ans,
+            visual: { kind: 'partwhole', whole: sum, part1: a, part2: '?' },
+            hint: `Start at ${a} and count on until you reach ${sum}. How many fingers did you hold up?`
+          };
+        } else if (mode === 1) {
+          // ? + b = sum
+          const ans = randInt(rng, 3, 9);
+          const b = randInt(rng, 5, 11);
+          const sum = ans + b;
+          return {
+            signature: `L3-miss-addL-${b}-${sum}`,
+            type: 'missing',
+            prompt: `Mystery Start Number! Find the missing number:`,
+            spokenPrompt: `Something plus ${b} equals ${sum}. What is the missing number?`,
+            equationDisplay: `? + ${b} = ${sum}`,
+            answer: ans,
+            visual: { kind: 'partwhole', whole: sum, part1: '?', part2: b },
+            hint: `Think: ${b} plus what makes ${sum}? Or count back from ${sum} to ${b}!`
+          };
+        } else {
+          // start - ? = res
+          const start = randInt(rng, 11, 20);
+          const ans = randInt(rng, 3, 9);
+          const res = start - ans;
+          return {
+            signature: `L3-miss-sub-${start}-${res}`,
+            type: 'missing',
+            prompt: `How many were taken away? Find the missing number:`,
+            spokenPrompt: `${start} take away something equals ${res}. What is the missing number?`,
+            equationDisplay: `${start} - ? = ${res}`,
+            answer: ans,
+            visual: { kind: 'partwhole', whole: start, part1: res, part2: '?' },
+            hint: `Count backwards from ${start} until you stop at ${res}. How many steps did you take?`
+          };
+        }
+      } else if (level === 4) {
+        // Level 4: Visual Equal Groups & Sharing Bridge (pre-multiplication/division)
+        const scen = pickOne(rng, SHARING_SCENARIOS);
+        const isGrouping = slotIdx % 2 === 0;
+        if (isGrouping) {
+          const groups = randInt(rng, 2, 5);
+          const perGroup = pickOne(rng, [2, 5, 10]);
+          const total = groups * perGroup;
+          return {
+            signature: `L4-grp-${groups}x${perGroup}-${scen.container}`,
+            type: 'equal_groups',
+            prompt: `${groups} ${scen.container} of ${perGroup} ${scen.itemName}. How many altogether?`,
+            spokenPrompt: `There are ${groups} ${scen.container} with ${perGroup} ${scen.itemName} in each. How many ${scen.itemName} altogether?`,
+            equationDisplay: `${groups} groups of ${perGroup} = ?`,
+            answer: total,
+            visual: { kind: 'groups', groups, perGroup, emoji: scen.itemEmoji, isDivision: false },
+            hint: `Count in ${perGroup}s across the ${groups} ${scen.container}! (${Array.from({ length: groups }, (_, k) => (k + 1) * perGroup).slice(0, -1).join(', ')}...)`
+          };
+        } else {
+          const groups = pickOne(rng, [2, 3, 5]);
+          const perGroup = randInt(rng, 2, 5);
+          const total = groups * perGroup;
+          return {
+            signature: `L4-share-${total}-${groups}-${scen.container}`,
+            type: 'equal_sharing',
+            prompt: `Share ${total} ${scen.itemName} equally between ${groups} ${scen.container}. How many in each?`,
+            spokenPrompt: `Share ${total} ${scen.itemName} equally between ${groups} ${scen.container}. How many go in each one?`,
+            equationDisplay: `${total} shared by ${groups} = ?`,
+            answer: perGroup,
+            visual: { kind: 'groups', groups, perGroup, emoji: scen.itemEmoji, isDivision: true },
+            hint: `Tap "Need a Hint?" to peek inside the ${groups} ${scen.container}, or deal ${total} out one by one!`
+          };
+        }
+      } else {
+        // Level 5: Multiplication & Division (2s, 5s, 10s)
+        const tables = [2, 5, 10];
+        const table = pickOne(rng, tables);
+        const isMult = slotIdx % 2 === 0;
+        if (isMult) {
+          const mult = randInt(rng, 2, 8);
+          return {
+            signature: `L5-mult-${mult}x${table}`,
+            type: 'mult',
+            prompt: `Times Table Challenge! Multiply the numbers:`,
+            spokenPrompt: `What is ${mult} times ${table}?`,
+            equationDisplay: `${mult} × ${table} = ?`,
+            answer: mult * table,
+            visual: {
+              kind: 'groups',
+              groups: Math.min(mult, 6),
+              perGroup: table,
+              emoji: '🌟',
+              isDivision: false,
+              overflowNote: mult > 6 ? `${mult} equal groups of ${table}` : null
+            },
+            hint: `Count in ${table}s, ${mult} times! (${Array.from({ length: mult }, (_, k) => (k + 1) * table).slice(0, -1).join(', ')}...)`
+          };
+        } else {
+          const ans = randInt(rng, 2, 8);
+          const total = ans * table;
+          return {
+            signature: `L5-div-${total}d${table}`,
+            type: 'div',
+            prompt: `Division Challenge! How many ${table}s make ${total}?`,
+            spokenPrompt: `What is ${total} divided by ${table}?`,
+            equationDisplay: `${total} ÷ ${table} = ?`,
+            answer: ans,
+            visual: { kind: 'partwhole', whole: total, part1: `${table} in each`, part2: '?' },
+            hint: `Count in ${table}s until you reach ${total}. How many jumps did you take?`
+          };
+        }
+      }
+    }
+
+    function generateDailyMathsQuestions(dateStr, level, recentSignatures = [], salt = '') {
+      const rng = createSeededRandom(`maths-${dateStr}-L${level}${salt}`);
+      const recentSet = new Set(recentSignatures || []);
+      const questions = [];
+      const usedToday = new Set();
+
+      for (let i = 0; i < 5; i++) {
+        let chosen = null;
+        let fallback = null;
+
+        for (let attempt = 0; attempt < 40; attempt++) {
+          const cand = buildSingleMathsCandidate(rng, level, i);
+          if (!usedToday.has(cand.signature)) {
+            fallback = cand;
+            if (!recentSet.has(cand.signature)) {
+              chosen = cand;
+              break;
+            }
+          }
+        }
+        const finalQ = chosen || fallback;
+        finalQ.id = `m-${i}`;
+        usedToday.add(finalQ.signature);
+        questions.push(finalQ);
+      }
+
+      return questions;
+    }
+
+    function generateDailySpellingWords(dateStr, level, state, salt = '') {
+      const rng = createSeededRandom(`spelling-${dateStr}-L${level}${salt}`);
+      const levelList = [...(state.spellingLists[level] || DEFAULT_SPELLING_WORDS[level])];
+      const priorityList = [...(state.priorityWords || [])];
+      const recentSet = new Set((state.recentSpellingWords || []).map((w) => w.toLowerCase()));
+
+      const chosen = [];
+      const usedWords = new Set();
+
+      // 1. Prioritize parent-added priority words first
+      const shuffledPriority = shuffleWithRng(rng, priorityList);
+      for (const item of shuffledPriority) {
+        const clean = item.word.toLowerCase().trim();
+        if (chosen.length < 3 && !usedWords.has(clean)) {
+          chosen.push({ ...item, word: clean });
+          usedWords.add(clean);
+        }
+      }
+
+      // 2. Pick non-recent words from current level
+      const shuffledLevel = shuffleWithRng(rng, levelList);
+      for (const item of shuffledLevel) {
+        const clean = item.word.toLowerCase().trim();
+        if (chosen.length < 3 && !usedWords.has(clean) && !recentSet.has(clean)) {
+          chosen.push({ ...item, word: clean });
+          usedWords.add(clean);
+        }
+      }
+
+      // 3. Backfill from current level even if seen recently (if pool is small)
+      for (const item of shuffledLevel) {
+        const clean = item.word.toLowerCase().trim();
+        if (chosen.length < 3 && !usedWords.has(clean)) {
+          chosen.push({ ...item, word: clean });
+          usedWords.add(clean);
+        }
+      }
+
+      return chosen.map((w, idx) => {
+        const letters = w.word.split('');
+        const alphabet = 'abcdefghijklmnopqrstuvwxyz';
+        const decoyCount = level === 1 ? 1 : level <= 3 ? 2 : 4;
+        const tiles = [...letters];
+        for (let d = 0; d < decoyCount; d++) {
+          tiles.push(alphabet[Math.floor(rng() * alphabet.length)]);
+        }
+        const shuffledTiles = shuffleWithRng(rng, tiles).map((ch, tIdx) => ({
+          id: `tile-${idx}-${tIdx}`,
+          char: ch
+        }));
+
+        return {
+          ...w,
+          phonics: w.phonics || w.word.split('').join(' - '),
+          id: `s-${idx}`,
+          tiles: shuffledTiles
+        };
+      });
+    }
+
+    // ----------------------------------------------------------------------------
+    // 4. STATE MANAGEMENT & PERSISTENCE
+    // ----------------------------------------------------------------------------
+    function getDefaultState() {
+      const today = getRealTodayISO();
+      return {
+        activeDate: today, // Allows "Simulate Next Day" testing
+        stars: 0,
+        streak: 0,
+        lastCompletedDate: null,
+        mathsLevel: 1,
+        spellingLevel: 1,
+        autoProgress: true,
+        highAccuracyMathsStreak: 0,
+        highAccuracySpellingStreak: 0,
+        spellingLists: JSON.parse(JSON.stringify(DEFAULT_SPELLING_WORDS)),
+        priorityWords: [], // Custom words added by parents that appear right away
+        milestoneRewards: {}, // (legacy) old reward notes
+        activities: { maths: true, spelling: true, joke: true, wordsearch: true, portuguese: false },
+        childName: 'Jackson',
+        yearGroup: null,
+        setupDone: false,
+        milestones: null, // Parent-editable list: [{stars, title, icon, reward}]. null = defaults
+        dailyProgress: {}, // Keyed by YYYY-MM-DD
+        history: [] // Array of completed challenge sessions
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultState();
+        const parsed = JSON.parse(raw);
+        const def = getDefaultState();
+        const realToday = getRealTodayISO();
+        let activeDate = parsed.activeDate || realToday;
+        if (realToday > activeDate) {
+          activeDate = realToday;
+        }
+        return {
+          ...def,
+          ...parsed,
+          activeDate,
+          spellingLists: { ...def.spellingLists, ...(parsed.spellingLists || {}) }
+        };
+      } catch (e) {
+        console.error('Failed to load state:', e);
+        return getDefaultState();
+      }
+    }
+
+    let appState = loadState();
+    rebuildMilestones();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.error('Failed to save state:', e);
+      }
+    }
+
+    function ensureTodayEntry() {
+      const d = appState.activeDate;
+      if (!appState.dailyProgress[d]) {
+        appState.dailyProgress[d] = {
+          mathsCompleted: false,
+          mathsStarsAwarded: false,
+          spellingCompleted: false,
+          spellingStarsAwarded: false,
+          mathsQuestionIndex: 0,
+          mathsAnswersLog: [],
+          spellingWordIndex: 0,
+          spellingAnswersLog: []
+        };
+        saveState();
+      }
+      return appState.dailyProgress[d];
+    }
+
+    // ----------------------------------------------------------------------------
+    // 5. iPAD WEB SPEECH API (BRITISH ENGLISH & FIRST-TAP UNLOCK)
+    // ----------------------------------------------------------------------------
+    let speechEnabled = true;
+    let audioUnlocked = false;
+    let preferredVoice = null;
+
+    function resolveBritishVoice() {
+      if (!('speechSynthesis' in window)) return null;
+      const voices = window.speechSynthesis.getVoices();
+      if (!voices || voices.length === 0) return null;
+      return (
+        voices.find((v) => v.lang === 'en-GB' && /Daniel|Arthur|Serena|Kate|Martha|Google UK/i.test(v.name)) ||
+        voices.find((v) => v.lang === 'en-GB') ||
+        voices.find((v) => v.lang.startsWith('en')) ||
+        voices[0]
+      );
+    }
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => {
+        preferredVoice = resolveBritishVoice();
+      };
+    }
+
+    function unlockAudioOnFirstTap() {
+      if (audioUnlocked || !('speechSynthesis' in window)) return;
+      try {
+        preferredVoice = resolveBritishVoice();
+        const silent = mkUtter('');
+        silent.volume = 0;
+        window.speechSynthesis.speak(silent);
+        audioUnlocked = true;
+      } catch (e) {}
+    }
+
+    window.addEventListener('touchstart', unlockAudioOnFirstTap, { once: true, passive: true });
+    window.addEventListener('click', unlockAudioOnFirstTap, { once: true, passive: true });
+
+    function speakText(text, rate = 0.92) {
+      if (!speechEnabled || !('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        if (!preferredVoice) preferredVoice = resolveBritishVoice();
+        const utter = mkUtter(text);
+        if (preferredVoice) utter.voice = preferredVoice;
+        utter.lang = 'en-GB';
+        utter.rate = rate;
+        utter.pitch = 1.06;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    function speakSpellingWord(wordObj, slowMode = false) {
+      if (!speechEnabled || !('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        if (!preferredVoice) preferredVoice = resolveBritishVoice();
+
+        if (slowMode) {
+          // Speak slowly and spell out sounds clearly
+          const uSlow = mkUtter(`${wordObj.word}.`);
+          if (preferredVoice) uSlow.voice = preferredVoice;
+          uSlow.lang = 'en-GB';
+          uSlow.rate = 0.58;
+          uSlow.pitch = 1.05;
+          window.speechSynthesis.speak(uSlow);
+          return;
+        }
+
+        const u1 = mkUtter(`Spell the word: ${wordObj.word}.`);
+        const u2 = mkUtter(wordObj.sentence);
+        const u3 = mkUtter(`${wordObj.word}.`);
+
+        [u1, u2, u3].forEach((u, i) => {
+          if (preferredVoice) u.voice = preferredVoice;
+          u.lang = 'en-GB';
+          u.rate = i === 1 ? 0.92 : 0.84;
+          u.pitch = 1.06;
+          window.speechSynthesis.speak(u);
+        });
+      } catch (e) {}
+    }
+
+    // ----------------------------------------------------------------------------
+    // 6. CONFETTI CELEBRATION ENGINE
+    // ----------------------------------------------------------------------------
+    let confettiParticles = [];
+    let confettiAnimId = null;
+
+    function launchConfetti(count = 85) {
+      const canvas = document.getElementById('confetti-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#facc15', '#38bdf8', '#4ade80', '#f472b6', '#a855f7', '#fb923c'];
+      for (let i = 0; i < count; i++) {
+        confettiParticles.push({
+          x: canvas.width * (0.2 + Math.random() * 0.6),
+          y: canvas.height * 0.35,
+          vx: (Math.random() - 0.5) * 14,
+          vy: (Math.random() - 1.2) * 14,
+          size: 6 + Math.random() * 7,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rot: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 12,
+          life: 110 + Math.random() * 40
+        });
+      }
+
+      if (!confettiAnimId) {
+        function animateConfetti() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          confettiParticles.forEach((p) => {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.38;
+            p.vx *= 0.98;
+            p.rot += p.vRot;
+            p.life -= 1;
+
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate((p.rot * Math.PI) / 180);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+            ctx.restore();
+          });
+          confettiParticles = confettiParticles.filter((p) => p.life > 0);
+          if (confettiParticles.length > 0) {
+            confettiAnimId = requestAnimationFrame(animateConfetti);
+          } else {
+            confettiAnimId = null;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+          }
+        }
+        animateConfetti();
+      }
+    }
+
+    // ----------------------------------------------------------------------------
+    // 7. TRANSIENT UI SESSION STATE
+    // ----------------------------------------------------------------------------
+    let ui = {
+      screen: 'home', // 'home' | 'maths' | 'spelling' | 'parent_gate' | 'parent_dashboard'
+      // Maths active session state
+      mathsQuestions: [],
+      mathsIdx: 0,
+      mathsInput: '',
+      mathsAttempts: 0,
+      mathsHintShown: false,
+      mathsFeedback: null,
+      mathsQuestionSolved: false,
+      mathsSessionLog: [],
+      mathsPracticeMode: false,
+      mathsCompletedBanner: null,
+      countedIndices: {},
+
+      // Spelling active session state
+      spellingWords: [],
+      spellingIdx: 0,
+      spellingMode: 'tiles', // 'tiles' | 'keyboard'
+      selectedTileIds: [],
+      typedLetters: [],
+      spellingAttempts: 0,
+      spellingHintLevel: 0,
+      spellingFeedback: null,
+      spellingWordSolved: false,
+      spellingSessionLog: [],
+      spellingPracticeMode: false,
+      spellingCompletedBanner: null,
+
+      // Parent Gate & Dashboard state
+      gateInput: '',
+      gateError: '',
+      parentTab: 'overview', // 'overview' | 'levels' | 'words' | 'history' | 'backup'
+      selectedEditLevel: 1,
+      newWordText: '',
+      newWordEmoji: '🌟',
+      newWordClue: '',
+      newWordSentence: '',
+      newWordTarget: 'priority',
+      newPinInput: '',
+      backupPasteText: '',
+      milestoneDraft: null,
+      setupName: '',
+      setupYear: 1,
+      setupFromParent: false,
+      jokeRevealed: false,
+      parentToast: ''
+    };
+
+    // ----------------------------------------------------------------------------
+    // 8. CHALLENGE START & GAMEPLAY LOGIC
+    // ----------------------------------------------------------------------------
+    function startMathsChallenge(practice = false) {
+      const today = ensureTodayEntry();
+      const isExtraPractice = practice || today.mathsCompleted;
+      const salt = isExtraPractice ? `-practice-${Date.now()}` : '';
+      const questions = generateDailyMathsQuestions(
+        appState.activeDate,
+        appState.mathsLevel,
+        appState.recentMathsSignatures,
+        salt
+      );
+
+      ui.screen = 'maths';
+      ui.mathsQuestions = questions;
+      ui.mathsPracticeMode = isExtraPractice;
+      ui.mathsIdx = isExtraPractice ? 0 : Math.min(today.mathsQuestionIndex || 0, 4);
+      ui.mathsSessionLog = isExtraPractice ? [] : [...(today.mathsAnswersLog || [])];
+      ui.mathsInput = '';
+      ui.mathsAttempts = 0;
+      ui.mathsHintShown = false;
+      ui.mathsFeedback = null;
+      ui.mathsQuestionSolved = false;
+      ui.mathsCompletedBanner = null;
+      ui.countedIndices = {};
+
+      render();
+      setTimeout(() => {
+        if (ui.mathsQuestions[ui.mathsIdx]) {
+          speakText(ui.mathsQuestions[ui.mathsIdx].spokenPrompt);
+        }
+      }, 250);
+    }
+
+    function handleMathsDigit(digit) {
+      if (ui.mathsQuestionSolved) return;
+      if (ui.mathsInput.length < 5) {
+        ui.mathsInput += String(digit);
+        ui.mathsFeedback = null;
+        render();
+      }
+    }
+
+    function handleMathsBackspace() {
+      if (ui.mathsQuestionSolved) return;
+      ui.mathsInput = ui.mathsInput.slice(0, -1);
+      ui.mathsFeedback = null;
+      render();
+    }
+
+    function toggleCountItem(idx) {
+      ui.countedIndices[idx] = !ui.countedIndices[idx];
+      render();
+    }
+
+    function showMathsHint() {
+      ui.mathsHintShown = true;
+      const q = ui.mathsQuestions[ui.mathsIdx];
+      speakText(q.hint);
+      render();
+    }
+
+    function submitMathsAnswer() {
+      if (ui.mathsQuestionSolved || ui.mathsInput === '') return;
+      const q = ui.mathsQuestions[ui.mathsIdx];
+      const userVal = parseInt(ui.mathsInput.trim(), 10);
+      ui.mathsAttempts += 1;
+
+      if (userVal === q.answer) {
+        ui.mathsQuestionSolved = true;
+        const praises = [
+          'Awesome job, Jackson! Spot on!',
+          'Super brainpower! You got it!',
+          'Brilliant maths, Jackson!',
+          'Woo-hoo! That is right!',
+          'High five! Nailed it!'
+        ];
+        const msg = praises[(ui.mathsIdx + ui.mathsAttempts) % praises.length];
+        ui.mathsFeedback = { type: 'success', msg };
+        speakText(msg);
+        launchConfetti(45);
+
+        ui.mathsSessionLog.push({
+          prompt: q.equationDisplay || q.prompt,
+          correctAnswer: q.answer,
+          firstTryCorrect: ui.mathsAttempts === 1,
+          attempts: ui.mathsAttempts,
+          hintUsed: ui.mathsHintShown
+        });
+
+        if (!ui.mathsPracticeMode) {
+          const today = ensureTodayEntry();
+          today.mathsQuestionIndex = ui.mathsIdx + 1;
+          today.mathsAnswersLog = [...ui.mathsSessionLog];
+          saveState();
+        }
+      } else {
+        const encouragements = [
+          `Almost! ${userVal} is not quite right. Give it another try!`,
+          `Good try! Not ${userVal}—have another go, Jackson!`,
+          `So close! Check the visual helper or tap "Need a Hint?" and try again!`
+        ];
+        const msg = encouragements[ui.mathsAttempts % encouragements.length];
+        ui.mathsFeedback = { type: 'retry', msg };
+        ui.mathsInput = '';
+        speakText(msg);
+      }
+      render();
+    }
+
+    function nextMathsQuestion() {
+      if (ui.mathsIdx < 4) {
+        ui.mathsIdx += 1;
+        ui.mathsInput = '';
+        ui.mathsAttempts = 0;
+        ui.mathsHintShown = false;
+        ui.mathsFeedback = null;
+        ui.mathsQuestionSolved = false;
+        ui.countedIndices = {};
+        render();
+        setTimeout(() => {
+          speakText(ui.mathsQuestions[ui.mathsIdx].spokenPrompt);
+        }, 200);
+      } else {
+        finishMathsChallenge();
+      }
+    }
+
+    function finishMathsChallenge() {
+      const today = ensureTodayEntry();
+      const firstTryCount = ui.mathsSessionLog.filter((item) => item.firstTryCorrect).length;
+      const accuracy = Math.round((firstTryCount / 5) * 100);
+      let starsEarned = 0;
+      let leveledUp = false;
+      const prevStars = appState.stars || 0;
+
+      if (!today.mathsStarsAwarded) {
+        starsEarned = 5;
+        appState.stars += 5;
+        today.mathsCompleted = true;
+        today.mathsStarsAwarded = true;
+        updateDailyStreak();
+
+        // Comfort-zone check before auto-progression
+        if (appState.autoProgress && accuracy >= 80 && appState.mathsLevel < 9) {
+          appState.highAccuracyMathsStreak = (appState.highAccuracyMathsStreak || 0) + 1;
+          if (appState.highAccuracyMathsStreak >= 3) {
+            appState.mathsLevel += 1;
+            appState.highAccuracyMathsStreak = 0;
+            leveledUp = true;
+          }
+        } else if (accuracy < 80) {
+          appState.highAccuracyMathsStreak = 0;
+        }
+      }
+
+      appState.history.unshift({
+        id: `hist-m-${Date.now()}`,
+        date: appState.activeDate,
+        challenge: 'Maths Hero',
+        level: appState.mathsLevel,
+        starsEarned,
+        isPractice: starsEarned === 0,
+        firstTryCount,
+        totalItems: 5,
+        accuracy,
+        items: ui.mathsSessionLog
+      });
+
+      saveState();
+      launchConfetti(135);
+      const celebrationMsg =
+        starsEarned > 0
+          ? `Incredible work, Jackson! You finished Maths Hero and earned 5 shiny stars!`
+          : `Awesome extra practice, Jackson! You solved all 5 maths questions!`;
+      speakText(celebrationMsg);
+
+      ui.mathsCompletedBanner = {
+        starsEarned,
+        prevStars,
+        newTotalStars: appState.stars,
+        firstTryCount,
+        accuracy,
+        leveledUp,
+        newLevel: appState.mathsLevel
+      };
+      render();
+    }
+
+    // --- SPELLING SUPERSTAR LOGIC ---
+    function startSpellingChallenge(practice = false) {
+      const today = ensureTodayEntry();
+      const isExtraPractice = practice || today.spellingCompleted;
+      const salt = isExtraPractice ? `-practice-${Date.now()}` : '';
+      const words = generateDailySpellingWords(
+        appState.activeDate,
+        appState.spellingLevel,
+        appState,
+        salt
+      );
+
+      ui.screen = 'spelling';
+      ui.spellingWords = words;
+      ui.spellingPracticeMode = isExtraPractice;
+      ui.spellingIdx = isExtraPractice ? 0 : Math.min(today.spellingWordIndex || 0, 2);
+      ui.spellingSessionLog = isExtraPractice ? [] : [...(today.spellingAnswersLog || [])];
+      ui.selectedTileIds = [];
+      ui.typedLetters = [];
+      ui.spellingAttempts = 0;
+      ui.spellingHintLevel = 0;
+      ui.spellingFeedback = null;
+      ui.spellingWordSolved = false;
+      ui.spellingCompletedBanner = null;
+
+      render();
+      setTimeout(() => {
+        if (ui.spellingWords[ui.spellingIdx]) {
+          speakSpellingWord(ui.spellingWords[ui.spellingIdx]);
+        }
+      }, 300);
+    }
+
+    function switchSpellingMode(mode) {
+      if (ui.spellingWordSolved) return;
+      ui.spellingMode = mode;
+      ui.selectedTileIds = [];
+      ui.typedLetters = [];
+      ui.spellingFeedback = null;
+      render();
+    }
+
+    function tapSpellingTile(tileId) {
+      if (ui.spellingWordSolved) return;
+      const wordObj = ui.spellingWords[ui.spellingIdx];
+      if (ui.selectedTileIds.includes(tileId)) {
+        ui.selectedTileIds = ui.selectedTileIds.filter((id) => id !== tileId);
+      } else if (ui.selectedTileIds.length < wordObj.word.length) {
+        ui.selectedTileIds.push(tileId);
+      }
+      ui.spellingFeedback = null;
+      render();
+    }
+
+    function typeSpellingChar(char) {
+      if (ui.spellingWordSolved) return;
+      const wordObj = ui.spellingWords[ui.spellingIdx];
+      const cleanChar = char.trim().toLowerCase();
+      if (!/^[a-z]$/.test(cleanChar)) return;
+      if (ui.typedLetters.length < wordObj.word.length) {
+        ui.typedLetters.push(cleanChar);
+        ui.spellingFeedback = null;
+        render();
+      }
+    }
+
+    function backspaceSpelling() {
+      if (ui.spellingWordSolved) return;
+      if (ui.spellingMode === 'tiles') {
+        ui.selectedTileIds.pop();
+      } else {
+        ui.typedLetters.pop();
+      }
+      ui.spellingFeedback = null;
+      render();
+    }
+
+    function getCurrentSpelledString() {
+      const wordObj = ui.spellingWords[ui.spellingIdx];
+      if (!wordObj) return '';
+      if (ui.spellingMode === 'tiles') {
+        return ui.selectedTileIds
+          .map((id) => {
+            const found = wordObj.tiles.find((t) => t.id === id);
+            return found ? found.char : '';
+          })
+          .join('')
+          .trim()
+          .toLowerCase();
+      }
+      return ui.typedLetters.join('').trim().toLowerCase();
+    }
+
+    function showSpellingHint() {
+      const wordObj = ui.spellingWords[ui.spellingIdx];
+      ui.spellingHintLevel = Math.min(ui.spellingHintLevel + 1, 2);
+      const firstLetter = wordObj.word[0].toUpperCase();
+      const hintMsg =
+        ui.spellingHintLevel === 1
+          ? `Hint: The word has ${wordObj.word.length} letters and starts with "${firstLetter}"!`
+          : `Super Hint: Listen to the sounds (${wordObj.phonics}). It starts with "${wordObj.word.slice(0, Math.min(2, wordObj.word.length)).toUpperCase()}"!`;
+      speakText(hintMsg);
+      render();
+    }
+
+    function submitSpellingAnswer() {
+      if (ui.spellingWordSolved) return;
+      const wordObj = ui.spellingWords[ui.spellingIdx];
+      const attemptStr = getCurrentSpelledString();
+      if (attemptStr.length === 0) return;
+
+      ui.spellingAttempts += 1;
+      const target = wordObj.word.trim().toLowerCase();
+
+      if (attemptStr === target) {
+        ui.spellingWordSolved = true;
+        const praises = [
+          `Superstar spelling, Jackson! "${target.toUpperCase()}" is right!`,
+          `Amazing! You spelled "${target.toUpperCase()}" like a champion!`,
+          `Fantastic job! "${target.toUpperCase()}" is spot on!`
+        ];
+        const msg = praises[(ui.spellingIdx + ui.spellingAttempts) % praises.length];
+        ui.spellingFeedback = {
+          type: 'success',
+          msg,
+          letterStates: target.split('').map(() => 'correct')
+        };
+        speakText(msg);
+        launchConfetti(50);
+
+        ui.spellingSessionLog.push({
+          word: target,
+          firstTryCorrect: ui.spellingAttempts === 1,
+          attempts: ui.spellingAttempts,
+          hintUsed: ui.spellingHintLevel > 0,
+          submitted: attemptStr
+        });
+
+        if (!ui.spellingPracticeMode) {
+          const today = ensureTodayEntry();
+          today.spellingWordIndex = ui.spellingIdx + 1;
+          today.spellingAnswersLog = [...ui.spellingSessionLog];
+          saveState();
+        }
+      } else {
+        const letterStates = attemptStr.split('').map((ch, idx) => {
+          if (target[idx] === ch) return 'correct';
+          if (target.includes(ch)) return 'present';
+          return 'wrong';
+        });
+        const msg = `Good try! Green letters are in the right spot. Fix the others and try again!`;
+        ui.spellingFeedback = {
+          type: 'retry',
+          msg,
+          letterStates
+        };
+        speakText('Almost! Check the colours and try again!');
+      }
+      render();
+    }
+
+    function nextSpellingWord() {
+      if (ui.spellingIdx < 2) {
+        ui.spellingIdx += 1;
+        ui.selectedTileIds = [];
+        ui.typedLetters = [];
+        ui.spellingAttempts = 0;
+        ui.spellingHintLevel = 0;
+        ui.spellingFeedback = null;
+        ui.spellingWordSolved = false;
+        render();
+        setTimeout(() => {
+          speakSpellingWord(ui.spellingWords[ui.spellingIdx]);
+        }, 250);
+      } else {
+        finishSpellingChallenge();
+      }
+    }
+
+    function finishSpellingChallenge() {
+      const today = ensureTodayEntry();
+      const firstTryCount = ui.spellingSessionLog.filter((item) => item.firstTryCorrect).length;
+      const accuracy = Math.round((firstTryCount / 3) * 100);
+      let starsEarned = 0;
+      let leveledUp = false;
+      const prevStars = appState.stars || 0;
+
+      if (!today.spellingStarsAwarded) {
+        starsEarned = 5;
+        appState.stars += 5;
+        today.spellingCompleted = true;
+        today.spellingStarsAwarded = true;
+        updateDailyStreak();
+
+        const solvedSet = new Set(ui.spellingSessionLog.map((s) => s.word.toLowerCase()));
+        appState.priorityWords = (appState.priorityWords || []).filter(
+          (pw) => !solvedSet.has(pw.word.toLowerCase())
+        );
+
+        if (appState.autoProgress && accuracy >= 67 && appState.spellingLevel < 8) {
+          appState.highAccuracySpellingStreak = (appState.highAccuracySpellingStreak || 0) + 1;
+          if (appState.highAccuracySpellingStreak >= 3) {
+            appState.spellingLevel += 1;
+            appState.highAccuracySpellingStreak = 0;
+            leveledUp = true;
+          }
+        } else if (accuracy < 67) {
+          appState.highAccuracySpellingStreak = 0;
+        }
+      }
+
+      appState.history.unshift({
+        id: `hist-s-${Date.now()}`,
+        date: appState.activeDate,
+        challenge: 'Spelling Superstar',
+        level: appState.spellingLevel,
+        starsEarned,
+        isPractice: starsEarned === 0,
+        firstTryCount,
+        totalItems: 3,
+        accuracy,
+        items: ui.spellingSessionLog
+      });
+
+      saveState();
+      launchConfetti(135);
+      const msg =
+        starsEarned > 0
+          ? `Way to go, Jackson! You are a Spelling Superstar and earned 5 shiny stars!`
+          : `Awesome spelling practice, Jackson!`;
+      speakText(msg);
+
+      ui.spellingCompletedBanner = {
+        starsEarned,
+        prevStars,
+        newTotalStars: appState.stars,
+        firstTryCount,
+        accuracy,
+        leveledUp,
+        newLevel: appState.spellingLevel
+      };
+      render();
+    }
+
+    function updateDailyStreak() {
+      const todayStr = appState.activeDate;
+      if (appState.lastCompletedDate === todayStr) return;
+      const yesterdayStr = addDaysToISO(todayStr, -1);
+      if (appState.lastCompletedDate === yesterdayStr) {
+        appState.streak = (appState.streak || 0) + 1;
+      } else {
+        appState.streak = 1;
+      }
+      appState.lastCompletedDate = todayStr;
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (ui.screen === 'maths') {
+        if (e.key >= '0' && e.key <= '9') {
+          handleMathsDigit(e.key);
+        } else if (e.key === 'Backspace') {
+          handleMathsBackspace();
+        } else if (e.key === 'Enter') {
+          if (ui.mathsQuestionSolved) nextMathsQuestion();
+          else submitMathsAnswer();
+        }
+      } else if (ui.screen === 'spelling') {
+        if (ui.spellingMode === 'keyboard' && /^[a-zA-Z]$/.test(e.key)) {
+          typeSpellingChar(e.key);
+        } else if (e.key === 'Backspace') {
+          backspaceSpelling();
+        } else if (e.key === 'Enter') {
+          if (ui.spellingWordSolved) nextSpellingWord();
+          else submitSpellingAnswer();
+        }
+      } else if (ui.screen === 'parent_gate') {
+        if (e.key === 'Enter') {
+          verifyParentGate();
+        }
+      }
+    });
+
+    // ----------------------------------------------------------------------------
+    // 9. PARENT CONTROLS, CUSTOM PIN & JSON BACKUP / RESTORE
+    // ----------------------------------------------------------------------------
+    function showParentToast(msg) {
+      ui.parentToast = msg;
+      render();
+      setTimeout(() => {
+        if (ui.parentToast === msg) {
+          ui.parentToast = '';
+          render();
+        }
+      }, 4500);
+    }
+
+    function openParentGate() {
+      ui.screen = 'parent_gate';
+      ui.gateInput = '';
+      ui.gateError = '';
+      render();
+    }
+
+    function verifyParentGate() {
+      const val = ui.gateInput.trim();
+      const customPin = appState.parentPin || '1234';
+      if (val === '23' || val === customPin) {
+        ui.screen = 'parent_dashboard';
+        ui.parentTab = 'overview';
+        ui.milestoneDraft = null;
+        ui.gateError = '';
+        render();
+      } else {
+        ui.gateError = `Incorrect code. Solve 14 + 9 = 23 or enter your Parent PIN.`;
+        render();
+      }
+    }
+
+    function updateParentPin() {
+      const clean = ui.newPinInput.trim();
+      if (!/^\d{4}$/.test(clean)) {
+        showParentToast('Please enter a 4-digit number for your new PIN.');
+        return;
+      }
+      appState.parentPin = clean;
+      ui.newPinInput = '';
+      saveState();
+      showParentToast(`Parent PIN updated to ${clean}!`);
+    }
+
+    function simulateNextDay() {
+      appState.activeDate = addDaysToISO(appState.activeDate, 1);
+      ensureTodayEntry();
+      saveState();
+      showParentToast(
+        `Simulated Tomorrow! Date is now ${formatFriendlyDate(appState.activeDate)}. Fresh daily challenges are ready!`
+      );
+    }
+
+    function resetTodayChallengesOnly() {
+      const d = appState.activeDate;
+      const oldEntry = appState.dailyProgress[d];
+      if (oldEntry) {
+        let refund = 0;
+        if (oldEntry.mathsStarsAwarded) refund += 5;
+        if (oldEntry.spellingStarsAwarded) refund += 5;
+        appState.stars = Math.max(0, appState.stars - refund);
+      }
+      delete appState.dailyProgress[d];
+      ensureTodayEntry();
+      saveState();
+      showParentToast(`Today's (${d}) challenges have been reset so Jackson can play them fresh!`);
+    }
+
+    function addCustomSpellingWord() {
+      const word = ui.newWordText.trim().toLowerCase().replace(/[^a-z]/g, '');
+      if (word.length < 2 || word.length > 14) {
+        showParentToast('Please enter a valid word (2 to 14 letters).');
+        return;
+      }
+      const newEntry = {
+        word,
+        emoji: ui.newWordEmoji.trim() || '🌟',
+        phonics: word.split('').join(' - '),
+        clue: ui.newWordClue.trim() || `Spell the word "${word}"!`,
+        sentence: ui.newWordSentence.trim() || `Can you spell ${word}?`
+      };
+
+      if (ui.newWordTarget === 'priority') {
+        appState.priorityWords = [newEntry, ...(appState.priorityWords || [])];
+      } else {
+        const lvl = Number(ui.newWordTarget);
+        appState.spellingLists[lvl] = [newEntry, ...(appState.spellingLists[lvl] || [])];
+      }
+
+      ui.newWordText = '';
+      ui.newWordClue = '';
+      ui.newWordSentence = '';
+      saveState();
+      showParentToast(`Added "${word.toUpperCase()}"!`);
+    }
+
+    function removeSpellingWord(target, index) {
+      if (target === 'priority') {
+        appState.priorityWords.splice(index, 1);
+      } else {
+        const lvl = Number(target);
+        if (appState.spellingLists[lvl] && appState.spellingLists[lvl].length > 3) {
+          appState.spellingLists[lvl].splice(index, 1);
+        } else {
+          ui.parentToast = 'Keep at least 3 words in each level list!';
+          render();
+          return;
+        }
+      }
+      saveState();
+      render();
+    }
+
+    // ---- Editable star milestones (stars needed + reward) ----
+    function getMilestoneDraft() {
+      if (!ui.milestoneDraft) {
+        ui.milestoneDraft = STAR_MILESTONES.map((m) => ({
+          stars: m.stars, title: m.title, icon: m.icon, reward: m.reward
+        }));
+      }
+      return ui.milestoneDraft;
+    }
+
+    // Copy whatever is currently typed into the form into the draft (so Add/Remove don't lose edits)
+    function readMilestoneDraftFromDom() {
+      const draft = getMilestoneDraft();
+      draft.forEach((row, i) => {
+        const g = (k) => document.getElementById(`ms-${k}-${i}`);
+        if (g('stars')) row.stars = g('stars').value;
+        if (g('title')) row.title = g('title').value;
+        if (g('icon')) row.icon = g('icon').value;
+        if (g('reward')) row.reward = g('reward').value;
+      });
+    }
+
+    function flashParentToast(msg) {
+      ui.parentToast = msg;
+      render();
+      setTimeout(() => {
+        if (ui.parentToast === msg) {
+          ui.parentToast = '';
+          render();
+        }
+      }, 3000);
+    }
+
+    function addMilestoneRow() {
+      readMilestoneDraftFromDom();
+      const draft = getMilestoneDraft();
+      const last = draft.length ? parseInt(draft[draft.length - 1].stars, 10) || 0 : 0;
+      draft.push({ stars: last + 10, title: 'New Reward', icon: '🎁', reward: '' });
+      render();
+    }
+
+    function removeMilestoneRow(i) {
+      readMilestoneDraftFromDom();
+      const draft = getMilestoneDraft();
+      if (draft.length <= 1) {
+        flashParentToast('Keep at least one reward milestone!');
+        return;
+      }
+      draft.splice(i, 1);
+      render();
+    }
+
+    function saveMilestoneDraft() {
+      readMilestoneDraftFromDom();
+      const draft = getMilestoneDraft();
+      const clean = [];
+      const seen = new Set();
+      for (const row of draft) {
+        const stars = parseInt(row.stars, 10);
+        if (!stars || stars < 1 || stars > 9999) {
+          flashParentToast('Each reward needs a star number between 1 and 9999.');
+          return;
+        }
+        if (seen.has(stars)) {
+          flashParentToast(`Two rewards both need ${stars} ⭐ - please use different numbers.`);
+          return;
+        }
+        seen.add(stars);
+        clean.push({
+          stars,
+          title: (row.title || '').trim() || 'Reward',
+          icon: (row.icon || '').trim() || '🎁',
+          reward: (row.reward || '').trim()
+        });
+      }
+      clean.sort((a, b) => a.stars - b.stars);
+      appState.milestones = clean;
+      saveState();
+      rebuildMilestones();
+      ui.milestoneDraft = null;
+      flashParentToast('Star rewards saved!');
+    }
+
+    function resetMilestonesToDefault() {
+      if (!confirm('Reset all star rewards back to the original 5 / 10 / 25 / 50 / 100 list?')) return;
+      appState.milestones = null;
+      appState.milestoneRewards = {};
+      saveState();
+      rebuildMilestones();
+      ui.milestoneDraft = null;
+      flashParentToast('Star rewards reset to defaults.');
+    }
+
+    function discardMilestoneDraft() {
+      ui.milestoneDraft = null;
+      render();
+    }
+
+    // ---- Backup / restore (includes star reward settings) ----
+    function getBackupJson() {
+      return JSON.stringify(appState, null, 2);
+    }
+
+    function copyBackupToClipboard() {
+      const text = getBackupJson();
+      const done = () => flashParentToast('Backup code copied!');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, () => {
+          ui.backupPasteText = text;
+          flashParentToast('Copy blocked - code placed in the box below instead.');
+        });
+      } else {
+        ui.backupPasteText = text;
+        flashParentToast('Code placed in the box below - select it and copy.');
+      }
+    }
+
+    function downloadBackupFile() {
+      const blob = new Blob([getBackupJson()], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `jackson-brain-training-backup-${appState.activeDate}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function restoreBackupFromJson() {
+      try {
+        const parsed = JSON.parse(ui.backupPasteText);
+        if (!parsed || typeof parsed !== 'object' || typeof parsed.stars !== 'number') {
+          throw new Error('Not a valid backup');
+        }
+        appState = { ...getDefaultState(), ...parsed };
+        saveState();
+        rebuildMilestones();
+        ui.milestoneDraft = null;
+        ui.backupPasteText = '';
+        flashParentToast('Progress restored!');
+      } catch (e) {
+        flashParentToast('That backup code could not be read. Please paste the full code.');
+      }
+    }
+
+    // ---- Child profile (name + school year) & daily joke ----
+    const YEAR_GROUPS = [
+      { label: 'Reception', age: '4–5', maths: 1, spelling: 1 },
+      { label: 'Year 1', age: '5–6', maths: 2, spelling: 2 },
+      { label: 'Year 2', age: '6–7', maths: 3, spelling: 4 },
+      { label: 'Year 3', age: '7–8', maths: 6, spelling: 6 },
+      { label: 'Year 4', age: '8–9', maths: 7, spelling: 6 },
+      { label: 'Year 5', age: '9–10', maths: 8, spelling: 7 },
+      { label: 'Year 6', age: '10–11', maths: 8, spelling: 7 },
+      { label: 'Year 7', age: '11–12', maths: 9, spelling: 8 }
+    ];
+
+    const JOKES = [
+      ['What do you call a sleeping dinosaur?', 'A dino-snore!'],
+      ['Why did the teddy bear say no to dessert?', 'Because she was stuffed!'],
+      ['What is a cat’s favourite colour?', 'Purr-ple!'],
+      ['Why did the banana go to the doctor?', 'It wasn’t peeling well!'],
+      ['What do you call a bear with no teeth?', 'A gummy bear!'],
+      ['Why was the maths book sad?', 'It had too many problems!'],
+      ['What do elephants wear in the sea?', 'Swimming trunks!'],
+      ['What did the ocean say to the beach?', 'Nothing, it just waved!'],
+      ['Why can’t a bike stand up by itself?', 'It’s two tired!'],
+      ['What do you get when you cross a snowman and a dog?', 'Frostbite!'],
+      ['Why did the cookie go to the hospital?', 'It felt crumby!'],
+      ['What kind of tree fits in your hand?', 'A palm tree!'],
+      ['Why do bees have sticky hair?', 'They use honeycombs!'],
+      ['What has ears but cannot hear?', 'A field of corn!'],
+      ['Why did the scarecrow win a prize?', 'He was outstanding in his field!'],
+      ['What do you call a fish with no eyes?', 'A fsh!'],
+      ['How does the moon cut his hair?', 'Eclipse it!'],
+      ['What is a ghost’s favourite fruit?', 'Boo-berries!'],
+      ['Why did the owl invite the squirrel to dinner?', 'He was a little nuts!'],
+      ['What goes up when rain comes down?', 'An umbrella!'],
+      ['Why is six afraid of seven?', 'Because seven eight (ate) nine!'],
+      ['What do you call a dinosaur that crashes his car?', 'Tyrannosaurus Wrecks!'],
+      ['Why did the frog take the bus to work?', 'His car got toad away!'],
+      ['What did the penguin say when he got a pizza?', 'That’s cool, thanks a lot!']
+    ];
+
+    function nm(t) {
+      const name = (appState.childName || 'Jackson');
+      return String(t).replace(/Jackson/g, () => name);
+    }
+
+    function mkUtter(text) {
+      return new SpeechSynthesisUtterance(nm(text));
+    }
+
+    function todaysJoke() {
+      const n = (appState.activeDate || '').split('-').join('') * 1 || 0;
+      return JOKES[n % JOKES.length];
+    }
+
+    function openSetup() {
+      ui.setupName = appState.childName || '';
+      ui.setupYear = appState.yearGroup == null ? 1 : appState.yearGroup;
+      ui.screen = 'setup';
+      render();
+    }
+
+    function saveSetup() {
+      const name = (ui.setupName || '').replace(/[<>&"`$\\]/g, '').trim().slice(0, 20);
+      if (!name) { flashParentToast('Please type your child’s name.'); return; }
+      const yg = YEAR_GROUPS[ui.setupYear];
+      const changed = appState.yearGroup !== ui.setupYear;
+      appState.childName = name;
+      appState.yearGroup = ui.setupYear;
+      if (changed) {
+        appState.mathsLevel = yg.maths;
+        appState.spellingLevel = yg.spelling;
+      }
+      appState.setupDone = true;
+      saveState();
+      ui.screen = ui.setupFromParent ? 'parent_dashboard' : 'home';
+      ui.setupFromParent = false;
+      render();
+    }
+
+    function renderSetupScreen() {
+      return `
+        <main class="max-w-xl mx-auto bg-white rounded-3xl shadow-xl border-4 border-sky-300 p-6 space-y-5 animate-pop">
+          <div class="text-center">
+            <div class="text-5xl mb-2">👋</div>
+            <h2 class="text-2xl font-bold text-slate-800">Let’s set up the app!</h2>
+            <p class="text-sm font-semibold text-slate-600 mt-1">Tell us who’s learning and which school year they’re in. Maths and spelling will start at a matching level.</p>
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-1">Child’s name</label>
+            <input type="text" maxlength="20" value="${(ui.setupName || '').replace(/"/g, '')}" oninput="ui.setupName = this.value"
+              class="w-full border-2 border-slate-300 focus:border-sky-400 rounded-xl px-4 py-3 text-lg font-bold outline-none" placeholder="Name" />
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-1">School year (UK)</label>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+              ${YEAR_GROUPS.map((y, i) => `
+                <button type="button" onclick="ui.setupYear = ${i}; render();"
+                  class="rounded-2xl px-3 py-3 text-sm font-extrabold border-2 ${ui.setupYear === i ? 'bg-sky-500 text-white border-sky-600' : 'bg-slate-50 text-slate-700 border-slate-200'}">
+                  ${y.label}<div class="text-[11px] font-bold opacity-80">age ${y.age}</div>
+                </button>`).join('')}
+            </div>
+          </div>
+          <button type="button" onclick="saveSetup()" class="btn-3d btn-amber w-full px-5 py-3 rounded-2xl text-base font-extrabold">✅ Start learning</button>
+          ${appState.setupDone ? `<button type="button" onclick="ui.screen = ui.setupFromParent ? 'parent_dashboard' : 'home'; ui.setupFromParent = false; render();" class="w-full text-sm font-bold text-slate-500">Cancel</button>` : ''}
+        </main>
+      `;
+    }
+
+    function activityOn(k) {
+      const v = appState.activities && appState.activities[k];
+      return k === 'portuguese' ? v === true : v !== false;
+    }
+
+    function toggleActivity(k) {
+      appState.activities = { ...(appState.activities || {}) };
+      appState.activities[k] = !activityOn(k);
+      saveState();
+      render();
+    }
+
+    function renderActivitiesCard() {
+      const row = (k, icon, label) => `
+        <button type="button" onclick="toggleActivity('${k}')"
+          class="flex items-center justify-between gap-2 rounded-xl border-2 px-3.5 py-2.5 text-sm font-extrabold ${activityOn(k) ? 'bg-emerald-50 border-emerald-400 text-emerald-900' : 'bg-slate-100 border-slate-300 text-slate-500'}">
+          <span>${icon} ${label}</span><span>${activityOn(k) ? 'ON' : 'OFF'}</span>
+        </button>`;
+      return `
+        <div class="bg-emerald-50/60 border-2 border-emerald-200 rounded-2xl p-4 sm:p-5">
+          <h3 class="font-bold text-slate-800 text-base">🧩 Activities</h3>
+          <p class="text-xs sm:text-sm font-semibold text-slate-600 mt-0.5 mb-3">Choose what shows on this child’s home screen.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            ${row('maths', '🦸', 'Maths Hero')}${row('spelling', '🎤', 'Spelling Superstar')}${row('joke', '😄', 'Joke of the Day')}${row('wordsearch', '🔍', 'Word Search')}${row('portuguese', '🇧🇷', 'Português')}
+          </div>
+          <p class="text-xs font-bold text-slate-500 mt-3">Coming soon: 📖 Reading</p>
+        </div>`;
+    }
+
+    function renderJokeCard() {
+      if (!activityOn('joke')) return '';
+      const [q, a] = todaysJoke();
+      return `
+        <div class="bg-gradient-to-r from-yellow-100 to-orange-100 border-2 border-amber-300 rounded-3xl p-4 sm:p-5">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-amber-800">😄 Joke of the Day</div>
+          <div class="font-display text-lg sm:text-xl font-bold text-slate-800 mt-1">${q}</div>
+          ${ui.jokeRevealed
+            ? `<div class="font-display text-lg font-bold text-purple-700 mt-2 animate-pop">${a}</div>`
+            : `<button type="button" onclick="ui.jokeRevealed = true; render(); speakText('${(q + ' ... ' + a).replace(/'/g, '’')}');" class="btn-3d btn-amber px-4 py-2 rounded-2xl text-sm font-extrabold mt-2">Tell me the answer! 🥁</button>`}
+        </div>`;
+    }
+
+    // ---- Word Search + Português (extra activities) ----
+    const PT_VOCAB = [
+      ['cachorro', 'dog', '🐶'], ['gato', 'cat', '🐱'], ['cavalo', 'horse', '🐴'], ['pássaro', 'bird', '🐦'], ['peixe', 'fish', '🐟'], ['vaca', 'cow', '🐄'],
+      ['maçã', 'apple', '🍎'], ['banana', 'banana', '🍌'], ['pão', 'bread', '🍞'], ['leite', 'milk', '🥛'], ['queijo', 'cheese', '🧀'], ['água', 'water', '💧'],
+      ['mãe', 'mum', '👩'], ['pai', 'dad', '👨'], ['irmão', 'brother', '👦'], ['irmã', 'sister', '👧'],
+      ['vermelho', 'red', '🔴'], ['azul', 'blue', '🔵'], ['verde', 'green', '🟢'], ['amarelo', 'yellow', '🟡'],
+      ['um', 'one', '1️⃣'], ['dois', 'two', '2️⃣'], ['três', 'three', '3️⃣'], ['quatro', 'four', '4️⃣'], ['cinco', 'five', '5️⃣'],
+      ['casa', 'house', '🏠'], ['escola', 'school', '🏫'], ['livro', 'book', '📖'], ['bola', 'ball', '⚽'], ['sol', 'sun', '☀️'], ['lua', 'moon', '🌙'],
+      ['olá', 'hello', '👋'], ['obrigado', 'thank you', '🙏'], ['bom dia', 'good morning', '🌅'], ['boa noite', 'good night', '🌛'], ['amigo', 'friend', '🤝']
+    ];
+
+    function plNorm(s) {
+      return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+    }
+
+    function speakPt(text) {
+      try {
+        if (!('speechSynthesis' in window)) return;
+        speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'pt-BR';
+        u.rate = 0.85;
+        const vs = speechSynthesis.getVoices();
+        const v = vs.find((x) => x.lang.replace('_', '-') === 'pt-BR') || vs.find((x) => x.lang.startsWith('pt'));
+        if (v) u.voice = v;
+        speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+
+    function awardOnce(flag, n) {
+      const t = ensureTodayEntry();
+      if (t[flag]) return 0;
+      t[flag] = true;
+      appState.stars = (appState.stars || 0) + n;
+      saveState();
+      return n;
+    }
+
+    function renderExtrasCard() {
+      const b = (fn, icon, title, sub, cls) => `
+        <button type="button" onclick="${fn}" class="btn-3d ${cls} rounded-3xl p-4 text-left flex items-center gap-3">
+          <span class="text-4xl">${icon}</span>
+          <span><span class="block font-display text-lg font-bold">${title}</span><span class="block text-xs font-bold opacity-80">${sub}</span></span>
+        </button>`;
+      const items = [];
+      if (activityOn('wordsearch')) items.push(b("startWordSearch('english')", '🔍', 'Word Search', 'Find the hidden words · +3 ⭐', 'btn-white'));
+      if (activityOn('portuguese')) items.push(b('startPortuguese()', '🇧🇷', 'Português', 'Quick lesson · +5 ⭐', 'btn-white'));
+      return items.length ? `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${items.join('')}</div>` : '';
+    }
+
+    // ---------- Word search ----------
+    function startWordSearch(mode) {
+      mode = mode || ui.wsMode || 'english';
+      ui.wsMode = mode;
+      const yg = appState.yearGroup == null ? 1 : appState.yearGroup;
+      const size = yg <= 2 ? 8 : yg <= 4 ? 10 : 12;
+      ui.wsRound = (ui.wsRound || 0) + 1;
+      const rng = createSeededRandom(`ws-${appState.activeDate}-${mode}-${ui.wsRound}`);
+      const clean = (w) => String(w).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[^A-Z]/g, '');
+      const src = mode === 'portuguese'
+        ? PT_VOCAB.filter((v) => !/\s/.test(v[0])).map((v) => ({ word: v[0], emoji: v[2] }))
+        : (appState.spellingLists[appState.spellingLevel] || []).filter((w) => !/\s/.test(w.word)).map((w) => ({ word: w.word, emoji: w.emoji }));
+      const pool = src.map((x) => ({ ...x, key: clean(x.word) })).filter((x) => x.key.length >= 2 && x.key.length <= size);
+      const picks = shuffleWithRng(rng, pool).slice(0, yg <= 2 ? 4 : yg <= 4 ? 6 : 8).sort((a, b) => b.key.length - a.key.length);
+      const dirs = yg <= 2 ? [[0, 1], [1, 0]] : yg <= 4 ? [[0, 1], [1, 0], [1, 1]] : [[0, 1], [1, 0], [1, 1], [0, -1], [-1, 0], [-1, -1], [1, -1]];
+      const grid = Array.from({ length: size }, () => Array(size).fill(''));
+      const placed = [];
+      picks.forEach((p) => {
+        const n = p.key.length;
+        for (let t = 0; t < 400; t++) {
+          const [dr, dc] = pickOne(rng, dirs);
+          const r = randInt(rng, 0, size - 1), c = randInt(rng, 0, size - 1);
+          const er = r + dr * (n - 1), ec = c + dc * (n - 1);
+          if (er < 0 || er >= size || ec < 0 || ec >= size) continue;
+          let ok = true;
+          for (let i = 0; i < n; i++) { const ch = grid[r + dr * i][c + dc * i]; if (ch && ch !== p.key[i]) { ok = false; break; } }
+          if (!ok) continue;
+          for (let i = 0; i < n; i++) grid[r + dr * i][c + dc * i] = p.key[i];
+          placed.push({ ...p, r, c, dr, dc });
+          return;
+        }
+      });
+      const abc = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+      for (let r = 0; r < size; r++) for (let c = 0; c < size; c++) if (!grid[r][c]) grid[r][c] = abc[Math.floor(rng() * 26)];
+      ui.ws = { size, grid, placed, found: [], cells: {}, sel: null, msg: 'Tap the first letter of a word, then its last letter.', earned: 0, done: false };
+      ui.screen = 'wordsearch';
+      render();
+    }
+
+    function wsTap(r, c) {
+      const w = ui.ws;
+      if (!w || w.done) return;
+      if (!w.sel) { w.sel = { r, c }; render(); return; }
+      const r0 = w.sel.r, c0 = w.sel.c;
+      w.sel = null;
+      const hit = w.placed.find((p) => {
+        if (w.found.includes(p.key)) return false;
+        const er = p.r + p.dr * (p.key.length - 1), ec = p.c + p.dc * (p.key.length - 1);
+        return (p.r === r0 && p.c === c0 && er === r && ec === c) || (er === r0 && ec === c0 && p.r === r && p.c === c);
+      });
+      if (hit) {
+        w.found.push(hit.key);
+        for (let i = 0; i < hit.key.length; i++) w.cells[`${hit.r + hit.dr * i},${hit.c + hit.dc * i}`] = true;
+        w.msg = `Found ${hit.word}! 🎉`;
+        if (ui.wsMode === 'portuguese') speakPt(hit.word); else speakText(hit.word);
+        if (w.found.length === w.placed.length) { w.done = true; w.earned = awardOnce('wordSearchStars', 3); }
+      } else {
+        w.msg = 'Not quite – tap the first letter, then the last letter.';
+      }
+      render();
+    }
+
+    function renderWordSearchScreen() {
+      const w = ui.ws;
+      if (!w) return '';
+      return `
+        <main class="max-w-xl mx-auto space-y-4 animate-pop">
+          <div class="flex items-center justify-between gap-2">
+            <button type="button" onclick="ui.screen='home'; render();" class="btn-3d btn-white px-4 py-2 rounded-2xl text-sm font-extrabold">← Back</button>
+            <h2 class="font-display text-2xl font-bold text-slate-800">🔍 Word Search</h2>
+            <button type="button" onclick="startWordSearch(ui.wsMode)" class="btn-3d btn-white px-4 py-2 rounded-2xl text-sm font-extrabold">🔄 New</button>
+          </div>
+          ${activityOn('portuguese') ? `<div class="flex gap-2 justify-center">
+            <button type="button" onclick="startWordSearch('english')" class="px-4 py-1.5 rounded-xl text-xs font-extrabold ${ui.wsMode !== 'portuguese' ? 'bg-sky-600 text-white' : 'bg-white border-2 border-slate-200'}">English</button>
+            <button type="button" onclick="startWordSearch('portuguese')" class="px-4 py-1.5 rounded-xl text-xs font-extrabold ${ui.wsMode === 'portuguese' ? 'bg-sky-600 text-white' : 'bg-white border-2 border-slate-200'}">🇧🇷 Português</button>
+          </div>` : ''}
+          <div class="text-center text-sm font-extrabold text-purple-800">${w.msg}</div>
+          <div class="grid gap-1 bg-white rounded-2xl p-2 border-4 border-sky-300 shadow-lg" style="grid-template-columns: repeat(${w.size}, 1fr);">
+            ${w.grid.map((row, r) => row.map((ch, c) => {
+              const sel = w.sel && w.sel.r === r && w.sel.c === c;
+              const found = w.cells[`${r},${c}`];
+              return `<button type="button" onclick="wsTap(${r}, ${c})" class="aspect-square rounded-lg font-display font-bold text-base sm:text-lg ${sel ? 'bg-amber-400 text-white' : found ? 'bg-emerald-400 text-white' : 'bg-sky-50 text-slate-800'}">${ch}</button>`;
+            }).join('')).join('')}
+          </div>
+          <div class="flex flex-wrap gap-2 justify-center">
+            ${w.placed.map((p) => `<span class="px-3 py-1.5 rounded-xl text-sm font-extrabold border-2 ${w.found.includes(p.key) ? 'bg-emerald-100 border-emerald-400 text-emerald-800 line-through' : 'bg-white border-slate-200 text-slate-700'}">${p.emoji} ${p.word.toUpperCase()}</span>`).join('')}
+          </div>
+          ${w.done ? `<div class="text-center bg-gradient-to-b from-amber-50 to-yellow-100 border-4 border-amber-400 rounded-3xl p-4 animate-star-burst">
+            <div class="font-display text-2xl font-bold text-amber-700">🎉 All found!</div>
+            <div class="text-sm font-extrabold text-amber-900 mt-1">${w.earned ? `+${w.earned} ⭐ (Total ${appState.stars})` : 'Stars already earned today – practising for fun!'}</div>
+          </div>` : ''}
+        </main>`;
+    }
+
+    // ---------- Português lesson (Duolingo-style) ----------
+    function startPortuguese() {
+      ui.ptRound = (ui.ptRound || 0) + 1;
+      const rng = createSeededRandom(`pt-${appState.activeDate}-${ui.ptRound}`);
+      const words = shuffleWithRng(rng, PT_VOCAB).slice(0, 6);
+      const types = ['pic', 'hear', 'read', 'pic', 'hear', 'type', 'read', 'type', 'pic', 'read'];
+      const qs = types.map((type, i) => {
+        const w = words[i % 6];
+        const others = shuffleWithRng(rng, PT_VOCAB.filter((v) => v[0] !== w[0])).slice(0, 3);
+        const useEn = type === 'read';
+        const opts = shuffleWithRng(rng, [w, ...others]).map((v) => ({ text: useEn ? v[1] : v[0], ok: v[0] === w[0] }));
+        return { type, w, opts };
+      });
+      ui.pt = { qs, i: 0, correct: 0, total: types.length, state: 'ask', input: '', picked: null, earned: 0, done: false };
+      ui.screen = 'portuguese';
+      render();
+      const q = qs[0];
+      if (q.type === 'hear') speakPt(q.w[0]);
+    }
+
+    function ptAnswer(isRight, pickedIdx) {
+      const p = ui.pt;
+      if (!p || p.state !== 'ask') return;
+      const q = p.qs[p.i];
+      p.picked = pickedIdx;
+      p.state = isRight ? 'right' : 'wrong';
+      if (isRight) p.correct++;
+      else p.qs.push({ ...q });
+      speakPt(q.w[0]);
+      render();
+    }
+
+    function ptPick(i) {
+      const q = ui.pt.qs[ui.pt.i];
+      ptAnswer(q.opts[i].ok, i);
+    }
+
+    function ptCheckTyped() {
+      const q = ui.pt.qs[ui.pt.i];
+      if (!plNorm(ui.pt.input)) return;
+      ptAnswer(plNorm(ui.pt.input) === plNorm(q.w[0]), null);
+    }
+
+    function ptNext() {
+      const p = ui.pt;
+      p.i++;
+      p.input = '';
+      p.picked = null;
+      p.state = 'ask';
+      if (p.i >= p.qs.length) {
+        p.done = true;
+        p.earned = awardOnce('portugueseStars', 5);
+      } else if (p.qs[p.i].type === 'hear') {
+        setTimeout(() => speakPt(p.qs[p.i].w[0]), 150);
+      }
+      render();
+    }
+
+    function renderPortugueseScreen() {
+      const p = ui.pt;
+      if (!p) return '';
+      const top = `
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="ui.screen='home'; render();" class="btn-3d btn-white px-3 py-2 rounded-2xl text-sm font-extrabold">✕</button>
+          <div class="flex-1 h-4 bg-slate-200 rounded-full overflow-hidden"><div class="h-full bg-gradient-to-r from-emerald-400 to-green-600 transition-all duration-500" style="width:${Math.round((p.correct / p.total) * 100)}%"></div></div>
+          <span class="text-sm font-extrabold text-slate-600">🇧🇷</span>
+        </div>`;
+      if (p.done) {
+        return `<main class="max-w-xl mx-auto space-y-4 animate-pop">${top}
+          <div class="text-center bg-white rounded-3xl border-4 border-emerald-400 p-8 shadow-xl">
+            <div class="text-6xl">🎉</div>
+            <h2 class="font-display text-3xl font-bold text-slate-800 mt-2">Parabéns!</h2>
+            <p class="font-bold text-slate-600 mt-1">Lesson complete.</p>
+            <div class="font-display text-2xl font-bold text-amber-600 mt-3">${p.earned ? `+${p.earned} ⭐ (Total ${appState.stars})` : 'Stars already earned today – great practice!'}</div>
+            <div class="flex gap-2 justify-center mt-5">
+              <button type="button" onclick="startPortuguese()" class="btn-3d btn-amber px-5 py-2.5 rounded-2xl text-sm font-extrabold">Another lesson</button>
+              <button type="button" onclick="ui.screen='home'; render();" class="btn-3d btn-white px-5 py-2.5 rounded-2xl text-sm font-extrabold">Home</button>
+            </div>
+          </div></main>`;
+      }
+      const q = p.qs[p.i];
+      const answered = p.state !== 'ask';
+      let prompt = '', body = '';
+      if (q.type === 'pic') prompt = 'What is this in Portuguese?';
+      if (q.type === 'read') prompt = 'What does this mean?';
+      if (q.type === 'hear') prompt = 'Tap what you hear';
+      if (q.type === 'type') prompt = 'Type it in Portuguese';
+      const big = q.type === 'pic' ? `<div class="text-8xl my-3">${q.w[2]}</div>`
+        : q.type === 'read' ? `<div class="font-display text-4xl font-bold text-slate-800 my-3">${q.w[0]}</div><button type="button" onclick="speakPt('${q.w[0]}')" class="btn-3d btn-white px-4 py-2 rounded-2xl text-sm font-extrabold">🔊 Listen</button>`
+        : q.type === 'hear' ? `<button type="button" onclick="speakPt('${q.w[0]}')" class="btn-3d btn-amber w-24 h-24 rounded-full text-5xl my-3">🔊</button>`
+        : `<div class="text-6xl my-2">${q.w[2]}</div><div class="font-display text-3xl font-bold text-slate-800 mb-2">${q.w[1]}</div>`;
+      if (q.type === 'type') {
+        body = `<input id="pt-input" type="text" autocapitalize="none" autocorrect="off" value="${p.input.replace(/"/g, '')}" ${answered ? 'disabled' : ''}
+          oninput="ui.pt.input = this.value" onkeydown="if(event.key==='Enter') ptCheckTyped()"
+          class="w-full border-4 border-slate-300 focus:border-emerald-400 rounded-2xl px-4 py-3 text-xl font-bold text-center outline-none" placeholder="Escreva aqui..." />
+          ${answered ? '' : '<button type="button" onclick="ptCheckTyped()" class="btn-3d btn-amber w-full mt-3 px-5 py-3 rounded-2xl font-extrabold">Check</button>'}`;
+      } else {
+        body = `<div class="grid grid-cols-2 gap-3 w-full">${q.opts.map((o, i) => `
+          <button type="button" ${answered ? 'disabled' : ''} onclick="ptPick(${i})"
+            class="rounded-2xl border-4 px-3 py-4 text-lg font-extrabold ${answered && o.ok ? 'bg-emerald-100 border-emerald-500 text-emerald-900' : answered && p.picked === i ? 'bg-rose-100 border-rose-500 text-rose-900' : 'bg-white border-slate-200 text-slate-800'}">${o.text}</button>`).join('')}</div>`;
+      }
+      const fb = answered ? `<div class="rounded-2xl p-4 ${p.state === 'right' ? 'bg-emerald-100 border-2 border-emerald-400' : 'bg-rose-100 border-2 border-rose-400'}">
+          <div class="font-display text-xl font-bold ${p.state === 'right' ? 'text-emerald-800' : 'text-rose-800'}">${p.state === 'right' ? '✅ Muito bem!' : '💪 Not quite'}</div>
+          <div class="text-sm font-bold text-slate-700">${q.w[0]} = ${q.w[1]} ${q.w[2]}</div>
+          <button type="button" onclick="ptNext()" class="btn-3d btn-amber w-full mt-3 px-5 py-3 rounded-2xl font-extrabold">Continue</button>
+        </div>` : '';
+      return `<main class="max-w-xl mx-auto space-y-4 animate-pop">${top}
+        <div class="bg-white rounded-3xl border-4 border-sky-300 p-5 shadow-lg flex flex-col items-center text-center gap-2">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500">${prompt}</div>${big}${body}
+        </div>${fb}</main>`;
+    }
+
+    // ----------------------------------------------------------------------------
+    // 10. VISUAL AID RENDERERS FOR MATHS HERO
+    // ----------------------------------------------------------------------------
+    function renderMathsVisualAid(q, hintShown) {
+      const v = q.visual;
+      if (!v) return '';
+
+      if (v.kind === 'objects') {
+        const items = Array.from({ length: v.count }, (_, idx) => {
+          const counted = !!ui.countedIndices[idx];
+          return `
+            <button
+              type="button"
+              onclick="toggleCountItem(${idx})"
+              class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl text-2xl sm:text-3xl flex items-center justify-center transition-all transform active:scale-95 ${
+                counted
+                  ? 'bg-emerald-200 border-2 border-emerald-500 scale-95 shadow-inner'
+                  : 'bg-white border-2 border-sky-200 shadow-sm'
+              }"
+            >
+              <span>${v.emoji}</span>
+            </button>
+          `;
+        }).join('');
+
+        const countedTotal = Object.values(ui.countedIndices).filter(Boolean).length;
+        return `
+          <div class="bg-sky-50/90 border-2 border-sky-200 rounded-3xl p-4 my-4">
+            <div class="flex flex-wrap justify-center gap-2.5 max-w-lg mx-auto">${items}</div>
+            <p class="text-center text-xs sm:text-sm font-bold text-sky-700 mt-3">
+              👆 Tap each picture as you count! ${countedTotal > 0 ? `(Tapped: ${countedTotal})` : ''}
+            </p>
+          </div>
+        `;
+      }
+
+      if (v.kind === 'tenframe') {
+        const cells = Array.from({ length: 10 }, (_, idx) => {
+          const isFilled = idx < v.filled;
+          return `
+            <div class="w-11 h-11 sm:w-13 sm:h-13 rounded-xl border-2 flex items-center justify-center text-xl sm:text-2xl font-bold ${
+              isFilled
+                ? 'bg-amber-400 border-amber-600 text-white shadow-sm'
+                : hintShown
+                ? 'bg-sky-100 border-dashed border-sky-400 text-sky-600'
+                : 'bg-white border-slate-300'
+            }">
+              ${isFilled ? '⭐' : hintShown ? idx - v.filled + 1 : ''}
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="bg-amber-50/90 border-2 border-amber-200 rounded-3xl p-4 my-4 max-w-md mx-auto">
+            <div class="grid grid-cols-5 gap-2 justify-items-center">${cells}</div>
+            <p class="text-center text-xs sm:text-sm font-bold text-amber-800 mt-2">
+              10-Frame: ${v.filled} filled + ? empty = 10
+            </p>
+          </div>
+        `;
+      }
+
+      if (v.kind === 'twogroups') {
+        const groupA = Array.from({ length: v.a }, () => `<span class="text-xl sm:text-2xl">${v.emoji}</span>`).join('');
+        const groupB = Array.from({ length: v.b }, () => `<span class="text-xl sm:text-2xl">${v.emoji}</span>`).join('');
+        return `
+          <div class="bg-indigo-50/90 border-2 border-indigo-200 rounded-3xl p-4 my-4 flex flex-wrap items-center justify-center gap-3">
+            <div class="bg-white px-3.5 py-2.5 rounded-2xl border border-indigo-200 flex flex-wrap gap-1.5 max-w-[190px] justify-center">${groupA}</div>
+            <span class="text-2xl font-black text-indigo-600">+</span>
+            <div class="bg-white px-3.5 py-2.5 rounded-2xl border border-indigo-200 flex flex-wrap gap-1.5 max-w-[190px] justify-center">${groupB}</div>
+          </div>
+        `;
+      }
+
+      if (v.kind === 'takeaway') {
+        const items = Array.from({ length: v.total }, (_, idx) => {
+          const crossed = idx >= v.total - v.sub;
+          return `
+            <div class="relative w-11 h-11 rounded-xl flex items-center justify-center text-xl ${
+              crossed ? 'bg-rose-100 opacity-55 border border-rose-300' : 'bg-white border border-emerald-300 shadow-sm'
+            }">
+              ${v.emoji}
+              ${crossed ? '<span class="absolute text-rose-600 font-black text-2xl">✕</span>' : ''}
+            </div>
+          `;
+        }).join('');
+        return `
+          <div class="bg-rose-50/80 border-2 border-rose-200 rounded-3xl p-4 my-4 max-w-md mx-auto">
+            <div class="flex flex-wrap justify-center gap-2">${items}</div>
+            <p class="text-center text-xs font-bold text-rose-700 mt-2">${v.total} total, ${v.sub} crossed out</p>
+          </div>
+        `;
+      }
+
+      if (v.kind === 'numberline') {
+        const min = Math.max(0, Math.min(v.start - 3, v.op === '-' ? v.start - v.jump - 2 : v.start - 2));
+        const max = Math.max(v.start + (v.op === '+' ? v.jump + 2 : 2), v.target || 0, 10);
+        const nums = [];
+        for (let n = min; n <= max; n++) nums.push(n);
+
+        const pills = nums
+          .map((n) => {
+            const isStart = n === v.start;
+            const isTarget = v.target && n === v.target;
+            return `
+              <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-xs sm:text-sm font-extrabold border-2 ${
+                isStart
+                  ? 'bg-sky-500 text-white border-sky-700 scale-110'
+                  : isTarget
+                  ? 'bg-amber-400 text-slate-900 border-amber-600'
+                  : 'bg-white text-slate-700 border-slate-300'
+              }">
+                ${n}
+              </div>
+            `;
+          })
+          .join('');
+
+        return `
+          <div class="bg-sky-50/90 border-2 border-sky-200 rounded-3xl p-3.5 my-4 overflow-x-auto">
+            <div class="flex items-center justify-center gap-1 min-w-max px-2">${pills}</div>
+            <p class="text-center text-xs font-bold text-sky-700 mt-2">
+              Start at <span class="underline">${v.start}</span> ${
+                v.op === '+'
+                  ? `and hop forward ${v.jump}`
+                  : v.op === '-'
+                  ? `and hop back ${v.jump}`
+                  : `and count jumps to ${v.target}`
+              }
+            </p>
+          </div>
+        `;
+      }
+
+      if (v.kind === 'partwhole') {
+        return `
+          <div class="bg-purple-50/90 border-2 border-purple-200 rounded-3xl p-4 my-4 max-w-xs mx-auto text-center">
+            <div class="inline-block bg-purple-600 text-white font-display text-xl px-5 py-1.5 rounded-2xl shadow-sm">
+              Whole: ${v.whole}
+            </div>
+            <div class="flex justify-center gap-8 text-purple-400 font-black text-lg my-1">
+              <span>↙</span><span>↘</span>
+            </div>
+            <div class="flex justify-center gap-4">
+              <div class="bg-white border-2 border-purple-300 px-4 py-1.5 rounded-2xl font-extrabold text-purple-900">
+                ${v.part1}
+              </div>
+              <div class="bg-white border-2 border-purple-300 px-4 py-1.5 rounded-2xl font-extrabold text-purple-900">
+                ${v.part2}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (v.kind === 'groups') {
+        const groupBoxes = Array.from({ length: v.groups }, (_, gIdx) => {
+          const dots =
+            v.isDivision && !hintShown
+              ? `<span class="text-xs sm:text-sm font-bold text-slate-400">Group ${gIdx + 1}</span>`
+              : Array.from({ length: v.perGroup }, () => `<span class="text-xl">${v.emoji}</span>`).join('');
+          return `
+            <div class="bg-white border-2 border-emerald-300 rounded-2xl px-3.5 py-2.5 flex flex-wrap gap-1 items-center justify-center min-w-[78px] min-h-[52px]">
+              ${dots}
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="bg-emerald-50/90 border-2 border-emerald-200 rounded-3xl p-4 my-4">
+            <div class="flex flex-wrap justify-center gap-2.5">${groupBoxes}</div>
+            ${v.overflowNote ? `<p class="text-center text-xs font-bold text-emerald-700 mt-2">(${v.overflowNote})</p>` : ''}
+          </div>
+        `;
+      }
+
+      return '';
+    }
+
+    // ----------------------------------------------------------------------------
+    // 11. MAIN RENDERER
+    // ----------------------------------------------------------------------------
+    function render() {
+      const root = document.getElementById('app');
+      const today = ensureTodayEntry();
+      if (!appState.setupDone && ui.screen === 'home') { ui.setupName = appState.childName || ''; ui.setupYear = 1; ui.screen = 'setup'; }
+      document.title = nm("Jackson's Daily Brain Training");
+
+      const headerHtml = `
+        <header class="bg-white/95 backdrop-blur-md rounded-3xl shadow-lg border-2 border-white px-4 py-3 sm:px-6 sm:py-4 mb-5 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3 cursor-pointer" onclick="ui.screen='home'; render();">
+            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-sky-400 to-indigo-600 flex items-center justify-center text-2xl sm:text-3xl shadow-md animate-float">
+              🧠
+            </div>
+            <div>
+              <h1 class="text-xl sm:text-2xl font-bold text-slate-800 leading-tight">
+                Jackson's Daily Brain Training
+              </h1>
+              <p class="text-xs sm:text-sm font-bold text-slate-500">
+                📅 ${formatFriendlyDate(appState.activeDate)}
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 sm:gap-3 ml-auto">
+            <button
+              onclick="speechEnabled = !speechEnabled; render();"
+              class="btn-3d btn-white px-3.5 py-2.5 rounded-2xl text-sm font-extrabold flex items-center gap-1.5 min-h-[46px]"
+              title="Toggle Read-Aloud Voice"
+            >
+              <span>${speechEnabled ? '🔊' : '🔇'}</span>
+              <span class="hidden md:inline">${speechEnabled ? 'Voice On' : 'Muted'}</span>
+            </button>
+
+            <div class="bg-orange-100 border-2 border-orange-300 px-3 py-2 rounded-2xl flex items-center gap-1.5 min-h-[46px]" title="Daily Streak">
+              <span class="text-lg">🔥</span>
+              <span class="font-display font-bold text-orange-700 text-base sm:text-lg">${appState.streak}</span>
+            </div>
+
+            <div class="bg-amber-100 border-2 border-amber-400 px-3.5 py-2 rounded-2xl flex items-center gap-1.5 shadow-sm min-h-[46px]">
+              <span class="text-xl star-glow">⭐</span>
+              <span class="font-display font-bold text-amber-800 text-lg sm:text-xl">${appState.stars}</span>
+            </div>
+
+            <button
+              onclick="openParentGate()"
+              class="btn-3d bg-slate-100 hover:bg-slate-200 border-2 border-slate-300 text-slate-600 px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold min-h-[46px]"
+              title="Parent Controls"
+            >
+              🔒 Parents
+            </button>
+          </div>
+        </header>
+      `;
+
+      let mainHtml = '';
+      if (ui.screen === 'home') mainHtml = renderHomeScreen(today);
+      else if (ui.screen === 'maths') mainHtml = renderMathsScreen();
+      else if (ui.screen === 'spelling') mainHtml = renderSpellingScreen();
+      else if (ui.screen === 'wordsearch') mainHtml = renderWordSearchScreen();
+      else if (ui.screen === 'portuguese') mainHtml = renderPortugueseScreen();
+      else if (ui.screen === 'setup') mainHtml = renderSetupScreen();
+      else if (ui.screen === 'parent_gate') mainHtml = renderParentGateScreen();
+      else if (ui.screen === 'parent_dashboard') mainHtml = renderParentDashboardScreen();
+
+      root.innerHTML = nm(headerHtml + mainHtml);
+      if (ui.screen === 'home') {
+        [['maths', 'startMathsChallenge'], ['spelling', 'startSpellingChallenge']].forEach(([k, fn]) => {
+          if (activityOn(k)) return;
+          let el = root.querySelector(`[onclick^="${fn}("]`);
+          while (el && el.parentElement && !String(el.parentElement.className).includes('grid')) el = el.parentElement;
+          if (el) el.style.display = 'none';
+        });
+      }
+    }
+
+    // ----------------------------------------------------------------------------
+    // SCREEN 1: HOME HUB
+    // ----------------------------------------------------------------------------
+    function renderHomeScreen(today) {
+      const bothDone = (!activityOn('maths') || today.mathsCompleted) && (!activityOn('spelling') || today.spellingCompleted);
+      const goal = getNextMilestoneProgress();
+      const newlyUnlocked = !goal.completedAll
+        ? []
+        : STAR_MILESTONES;
+      const activeRewardNote = getMilestoneRewardNote(goal.milestone.stars);
+
+      return `
+        <main class="space-y-6 animate-pop">
+          ${renderJokeCard()}
+          ${renderExtrasCard()}
+          <!-- Welcome Banner -->
+          <div class="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 rounded-3xl p-5 sm:p-7 text-white shadow-xl relative overflow-hidden">
+            <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <span class="inline-block bg-white/20 backdrop-blur-sm text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full mb-2">
+                  ${bothDone ? '🎉 All Daily Missions Complete!' : '🚀 Today’s Brain Missions'}
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-bold">
+                  ${bothDone ? 'Superstar Day, Jackson! 🌟' : 'Ready to power up your brain, Jackson?'}
+                </h2>
+                <p class="text-white/90 text-sm sm:text-base font-semibold mt-1">
+                  ${
+                    bothDone
+                      ? 'You earned all 10 stars today! You can still practice for fun anytime.'
+                      : 'Complete both challenges today to earn up to 10 shiny stars!'
+                  }
+                </p>
+              </div>
+              <div class="bg-white/15 backdrop-blur-md border border-white/30 rounded-2xl p-3.5 text-center shrink-0">
+                <div class="text-xs font-bold uppercase tracking-wide text-amber-200">Today's Stars</div>
+                <div class="font-display text-3xl font-bold text-amber-300 mt-0.5">
+                  ${(today.mathsStarsAwarded ? 5 : 0) + (today.spellingStarsAwarded ? 5 : 0)} / 10 ⭐
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Next Badge Goal Progress Bar -->
+          <div class="bg-white/95 rounded-3xl p-4 sm:p-5 shadow-md border-2 border-amber-200">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="flex items-center gap-2.5">
+                <span class="text-2xl sm:text-3xl">${goal.milestone.icon}</span>
+                <div>
+                  <div class="text-xs font-extrabold uppercase tracking-wider text-amber-700">Next Badge Goal</div>
+                  <div class="font-display text-lg sm:text-xl font-bold text-slate-800">
+                    ${
+                      goal.completedAll
+                        ? `All Badges Unlocked (${goal.milestone.title})!`
+                        : `${goal.milestone.title} (${goal.milestone.stars} ⭐)`
+                    }
+                  </div>
+                </div>
+              </div>
+              <div class="text-right">
+                <span class="inline-block bg-amber-100 text-amber-900 text-xs sm:text-sm font-extrabold px-3 py-1 rounded-full">
+                  ${
+                    goal.completedAll
+                      ? '👑 Master Collector!'
+                      : `${goal.remaining} ${goal.remaining === 1 ? 'star' : 'stars'} to go!`
+                  }
+                </span>
+              </div>
+            </div>
+
+            <div class="w-full h-4 bg-amber-100 rounded-full overflow-hidden border border-amber-300">
+              <div
+                class="h-full bg-gradient-to-r from-amber-400 via-yellow-400 to-orange-400 transition-all duration-500"
+                style="width: ${goal.pct}%"
+              ></div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 mt-2 text-xs font-bold text-slate-500">
+              <span>${goal.currentStars} / ${goal.targetStars} ⭐</span>
+              ${
+                activeRewardNote
+                  ? `<span class="text-purple-700 font-extrabold">🎁 Prize Goal: ${activeRewardNote}</span>`
+                  : ''
+              }
+            </div>
+          </div>
+
+          <!-- Two Daily Challenge Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Card 1: Maths Hero -->
+            <div class="bg-white rounded-3xl p-6 shadow-xl border-4 ${
+              today.mathsCompleted ? 'border-emerald-400' : 'border-sky-300'
+            } flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="bg-sky-100 text-sky-800 text-xs font-extrabold px-3 py-1 rounded-full">
+                    ${MATHS_LEVEL_INFO[appState.mathsLevel].name}
+                  </span>
+                  ${
+                    today.mathsCompleted
+                      ? `<span class="bg-emerald-100 text-emerald-800 text-xs font-extrabold px-3 py-1 rounded-full flex items-center gap-1">✅ +5 Stars Earned</span>`
+                      : `<span class="bg-amber-100 text-amber-800 text-xs font-extrabold px-3 py-1 rounded-full">⭐ Reward: 5 Stars</span>`
+                  }
+                </div>
+
+                <div class="flex items-center gap-4 my-3">
+                  <div class="w-16 h-16 rounded-2xl bg-sky-100 flex items-center justify-center text-4xl shrink-0">
+                    🦸‍♂️
+                  </div>
+                  <div>
+                    <h3 class="text-2xl font-bold text-slate-800">Maths Hero</h3>
+                  </div>
+                </div>
+
+                <!-- Mini Progress Bar -->
+                <div class="mt-4 mb-5">
+                  <div class="flex justify-between text-xs font-extrabold text-slate-500 mb-1">
+                    <span>Today's Progress</span>
+                    <span>${today.mathsCompleted ? '5 / 5 Solved' : `${today.mathsQuestionIndex || 0} / 5 Solved`}</span>
+                  </div>
+                  <div class="w-full h-3.5 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
+                    <div
+                      class="h-full bg-gradient-to-r from-sky-400 to-blue-600 transition-all duration-500"
+                      style="width: ${today.mathsCompleted ? 100 : ((today.mathsQuestionIndex || 0) / 5) * 100}%"
+                    ></div>
+                  </div>
+                </div>
+              </div>
+
+              <button
+                onclick="startMathsChallenge(${today.mathsCompleted})"
+                class="btn-3d ${today.mathsCompleted ? 'btn-green' : 'btn-blue'} w-full py-4 rounded-2xl font-display text-xl font-bold tracking-wide"
+              >
+                ${
+                  today.mathsCompleted
+                    ? '🌟 Completed! Practice Again'
+                    : (today.mathsQuestionIndex || 0) > 0
+                    ? '▶️ Continue Maths Hero'
+                    : '🚀 Play Maths Hero'
+                }
+              </button>
+            </div>
+
+            <!-- Card 2: Spelling Superstar -->
+            <div class="bg-white rounded-3xl p-6 shadow-xl border-4 ${
+              today.spellingCompleted ? 'border-emerald-400' : 'border-pink-300'
+            } flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="bg-pink-100 text-pink-800 text-xs font-extrabold px-3 py-1 rounded-full">
+                    ${SPELLING_LEVEL_INFO[appState.spellingLevel].name}
+                  </span>
+                  ${
+                    today.spellingCompleted
+                      ? `<span class="bg-emerald-100 text-emerald-800 text-xs font-extrabold px-3 py-1 rounded-full flex items-center gap-1">✅ +5 Stars Earned</span>`
+                      : `<span class="bg-amber-100 text-amber-800 text-xs font-extrabold px-3 py-1 rounded-full">⭐ Reward: 5 Stars</span>`
+                  }
+                </div>
+
+                <div class="flex items-center gap-4 my-3">
+                  <div class="w-16 h-16 rounded-2xl bg-pink-100 flex items-center justify-center text-4xl shrink-0">
+                    🎤
+                  </div>
+                  <div>
+                    <h3 class="text-2xl font-bold text-slate-800">Spelling Superstar</h3>
+                  </div>
+                </div>
+
+                <!-- Mini Progress Bar -->
+                <div class="mt-4 mb-5">
+                  <div class="flex justify-between text-xs font-extrabold text-slate-500 mb-1">
+                    <span>Today's Progress</span>
+                    <span>${today.spellingCompleted ? '3 / 3 Spelled' : `${today.spellingWordIndex || 0} / 3 Spelled`}</span>
+                  </div>
+                  <div class="w-full h-3.5 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
+                    <div
+                      class="h-full bg-gradient-to-r from-pink-400 to-purple-600 transition-all duration-500"
+                      style="width: ${today.spellingCompleted ? 100 : ((today.spellingWordIndex || 0) / 3) * 100}%"
+                    ></div>
+                  </div>
+                </div>
+              </div>
+
+              <button
+                onclick="startSpellingChallenge(${today.spellingCompleted})"
+                class="btn-3d ${today.spellingCompleted ? 'btn-green' : 'btn-pink'} w-full py-4 rounded-2xl font-display text-xl font-bold tracking-wide"
+              >
+                ${
+                  today.spellingCompleted
+                    ? '🌟 Completed! Practice Again'
+                    : (today.spellingWordIndex || 0) > 0
+                    ? '▶️ Continue Spelling'
+                    : '✨ Play Spelling Superstar'
+                }
+              </button>
+            </div>
+          </div>
+
+          <!-- Star Trophy & Milestone Shelf -->
+          <div class="bg-white/95 rounded-3xl p-5 sm:p-6 shadow-lg border-2 border-amber-200">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h3 class="text-xl font-bold text-slate-800 flex items-center gap-2">
+                <span>🏆</span> Jackson's Star Trophy Shelf
+              </h3>
+              <span class="text-xs sm:text-sm font-extrabold text-amber-700 bg-amber-100 px-3 py-1 rounded-full">
+                Total Earned: ${appState.stars} ⭐
+              </span>
+            </div>
+
+            <!-- Trophy Shelf Next Badge Progress Bar -->
+            <div class="bg-amber-50/90 border border-amber-200 rounded-2xl p-3.5 mb-4">
+              <div class="flex items-center justify-between text-xs font-extrabold text-amber-900 mb-1.5">
+                <span>
+                  ${
+                    goal.completedAll
+                      ? 'All Milestones Unlocked!'
+                      : `Next Badge: ${goal.milestone.icon} ${goal.milestone.title}`
+                  }
+                </span>
+                <span>${goal.pct}%</span>
+              </div>
+              <div class="w-full h-3 bg-white rounded-full overflow-hidden border border-amber-200">
+                <div
+                  class="h-full bg-gradient-to-r from-amber-400 to-orange-500 transition-all duration-500"
+                  style="width: ${goal.pct}%"
+                ></div>
+              </div>
+            </div>
+
+            <div class="grid gap-3" style="grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));">
+              ${STAR_MILESTONES.map((m) => {
+                const unlocked = appState.stars >= m.stars;
+                const rewardNote = getMilestoneRewardNote(m.stars);
+                return `
+                  <div class="rounded-2xl p-3.5 text-center border-2 transition-all flex flex-col justify-between ${
+                    unlocked
+                      ? 'bg-gradient-to-b from-amber-50 to-yellow-100 border-amber-400 shadow-sm'
+                      : 'bg-slate-50 border-slate-200 opacity-75'
+                  }">
+                    <div>
+                      <div class="text-3xl sm:text-4xl mb-1 ${unlocked ? 'animate-float' : 'grayscale'}">${m.icon}</div>
+                      <div class="font-display font-bold text-sm text-slate-800">${m.title}</div>
+                      <div class="text-xs font-extrabold mt-1 ${unlocked ? 'text-amber-700' : 'text-slate-400'}">
+                        ${unlocked ? 'Unlocked! ✅' : `${m.stars} ⭐ needed`}
+                      </div>
+                    </div>
+                    ${
+                      rewardNote
+                        ? `<div class="mt-2 pt-2 border-t border-amber-200/70 text-[11px] font-extrabold text-purple-800 bg-white/70 rounded-xl px-2 py-1">
+                             🎁 ${rewardNote}
+                           </div>`
+                        : ''
+                    }
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </main>
+      `;
+    }
+
+    // ----------------------------------------------------------------------------
+    // SCREEN 2: MATHS HERO CHALLENGE
+    // ----------------------------------------------------------------------------
+    function renderMathsScreen(today) {
+      if (ui.mathsCompletedBanner) {
+        const b = ui.mathsCompletedBanner;
+        const unlockedBadges =
+          b.starsEarned > 0
+            ? STAR_MILESTONES.filter((m) => b.prevStars < m.stars && b.newTotalStars >= m.stars)
+            : [];
+        return `
+          <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-2xl border-4 border-amber-400 text-center max-w-2xl mx-auto animate-pop">
+            <div class="text-6xl sm:text-7xl mb-3 animate-float">🦸‍♂️🏆</div>
+            <h2 class="text-3xl sm:text-4xl font-bold text-slate-800">Maths Hero</h2>
+
+            ${
+              b.starsEarned > 0
+                ? `<div class="my-6 relative inline-block bg-gradient-to-b from-amber-50 to-yellow-100 border-4 border-amber-400 rounded-3xl px-8 py-5 shadow-lg animate-star-burst">
+                     <span class="absolute -top-3 -left-2 text-2xl animate-sparkle">✨</span>
+                     <span class="absolute -top-3 -right-2 text-2xl animate-sparkle">🌟</span>
+                     <div class="text-xs font-extrabold uppercase tracking-wider text-amber-800">Shiny Stars Earned!</div>
+                     <div class="font-display text-4xl sm:text-5xl font-bold text-amber-600 mt-1">+5 Stars! ⭐⭐⭐⭐⭐</div>
+                     <div class="text-xs font-extrabold text-amber-900 mt-2">Total Stars: ${b.newTotalStars} ⭐</div>
+                   </div>`
+                : `<div class="my-6 inline-block bg-sky-100 border-2 border-sky-300 rounded-2xl px-6 py-3">
+                     <div class="font-bold text-sky-800">Completed Today! Practicing for fun 🌟</div>
+                   </div>`
+            }
+
+            ${
+              unlockedBadges.length > 0
+                ? `<div class="mb-6 bg-gradient-to-r from-purple-100 via-pink-100 to-amber-100 border-2 border-purple-400 rounded-2xl p-4 animate-star-burst">
+                     <div class="text-xs font-extrabold uppercase tracking-wider text-purple-800 mb-1">🏅 New Badge Unlocked!</div>
+                     ${unlockedBadges
+                       .map((badge) => {
+                         const note = getMilestoneRewardNote(badge.stars);
+                         return `
+                           <div class="font-display text-xl font-bold text-purple-950">${badge.icon} ${badge.title} (${badge.stars} ⭐)</div>
+                           ${note ? `<div class="text-xs font-extrabold text-purple-800 mt-1">🎁 Reward: ${note}</div>` : ''}
+                         `;
+                       })
+                       .join('')}
+                   </div>`
+                : ''
+            }
+
+            ${
+              b.leveledUp
+                ? `<div class="mb-6 bg-purple-100 border-2 border-purple-400 rounded-2xl p-4 text-purple-900 font-extrabold">
+                     🎉 LEVEL UP! You are doing so well that Maths Hero moved up to ${MATHS_LEVEL_INFO[b.newLevel].name}!
+                   </div>`
+                : ''
+            }
+
+            <div class="grid grid-cols-2 gap-4 max-w-sm mx-auto mb-6">
+              <div class="bg-slate-50 rounded-2xl p-3 border border-slate-200">
+                <div class="text-xs font-bold text-slate-500">First-Try Wins</div>
+                <div class="font-display text-2xl font-bold text-emerald-600">${b.firstTryCount} / 5</div>
+              </div>
+              <div class="bg-slate-50 rounded-2xl p-3 border border-slate-200">
+                <div class="text-xs font-bold text-slate-500">Total Stars</div>
+                <div class="font-display text-2xl font-bold text-amber-600">${appState.stars} ⭐</div>
+              </div>
+            </div>
+
+            <button
+              onclick="ui.screen='home'; render();"
+              class="btn-3d btn-blue px-8 py-4 min-h-[60px] rounded-2xl font-display text-xl font-bold w-full sm:w-auto"
+            >
+              🏠 Back to Brain Hub
+            </button>
+          </div>
+        `;
+      }
+
+      const q = ui.mathsQuestions[ui.mathsIdx];
+      const stepDots = Array.from({ length: 5 }, (_, idx) => {
+        const done = idx < ui.mathsIdx || (idx === ui.mathsIdx && ui.mathsQuestionSolved);
+        const current = idx === ui.mathsIdx;
+        return `
+          <div class="w-10 h-10 rounded-full flex items-center justify-center font-display font-bold text-base border-2 transition-all ${
+            done
+              ? 'bg-emerald-500 text-white border-emerald-600'
+              : current
+              ? 'bg-sky-500 text-white border-sky-700 scale-110 shadow'
+              : 'bg-slate-100 text-slate-400 border-slate-300'
+          }">
+            ${done ? '✓' : idx + 1}
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="max-w-3xl mx-auto animate-pop">
+          <!-- Top Navigation & Step Indicator -->
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <button
+              onclick="ui.screen='home'; render();"
+              class="btn-3d btn-white px-4 py-2.5 min-h-[48px] rounded-2xl font-extrabold text-sm"
+            >
+              ← Back
+            </button>
+
+            <div class="flex items-center gap-2">${stepDots}</div>
+
+            ${
+              ui.mathsPracticeMode
+                ? `<span class="bg-emerald-100 text-emerald-800 text-xs font-extrabold px-3 py-1.5 rounded-full">Extra Practice (For Fun!) 🌟</span>`
+                : `<span class="bg-amber-100 text-amber-800 text-xs font-extrabold px-3 py-1.5 rounded-full">Goal: +5 ⭐</span>`
+            }
+          </div>
+
+          <!-- Question Card -->
+          <div class="bg-white rounded-3xl p-5 sm:p-8 shadow-xl border-4 border-sky-300 ${
+            ui.mathsFeedback && ui.mathsFeedback.type === 'retry' ? 'animate-shake' : ''
+          }">
+            <div class="mb-3">
+              <h2 class="text-2xl sm:text-3xl font-bold text-slate-800">Maths Hero</h2>
+            </div>
+            <div class="flex items-start justify-between gap-3">
+              <p class="text-lg sm:text-xl font-bold text-slate-700">${q.prompt}</p>
+              <button
+                onclick="speakText('${q.spokenPrompt.replace(/'/g, "\\'")}')"
+                class="btn-3d btn-amber px-3.5 py-2 rounded-2xl text-sm font-extrabold shrink-0 flex items-center gap-1"
+                title="Read Question Aloud"
+              >
+                <span>🔊</span>
+                <span class="hidden sm:inline">Read</span>
+              </button>
+            </div>
+
+            ${
+              q.equationDisplay
+                ? `<div class="my-4 text-center">
+                     <div class="inline-block bg-slate-900 text-white font-display text-3xl sm:text-5xl font-bold px-8 py-4 rounded-3xl tracking-wider shadow-inner">
+                       ${q.equationDisplay.replace(
+                         '?',
+                         ui.mathsQuestionSolved
+                           ? `<span class="text-emerald-400">${q.answer}</span>`
+                           : `<span class="text-amber-300">${ui.mathsInput || '?'}</span>`
+                       )}
+                     </div>
+                   </div>`
+                : `<div class="my-4 text-center">
+                     <div class="inline-flex items-center gap-3 bg-slate-100 border-2 border-slate-300 px-6 py-3 rounded-2xl">
+                       <span class="font-bold text-slate-600">Your Answer:</span>
+                       <span class="font-display text-3xl sm:text-4xl font-bold text-sky-600 min-w-[48px]">
+                         ${ui.mathsQuestionSolved ? q.answer : ui.mathsInput || '?'}
+                       </span>
+                     </div>
+                   </div>`
+            }
+
+            ${renderMathsVisualAid(q, ui.mathsHintShown)}
+
+            ${
+              ui.mathsHintShown
+                ? `<div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-3.5 my-3 flex items-start gap-2.5">
+                     <span class="text-2xl">💡</span>
+                     <p class="text-sm sm:text-base font-bold text-amber-900">${q.hint}</p>
+                   </div>`
+                : ''
+            }
+
+            ${
+              ui.mathsFeedback
+                ? `<div class="my-4 p-4 rounded-2xl border-2 text-center font-extrabold text-base sm:text-lg ${
+                    ui.mathsFeedback.type === 'success'
+                      ? 'bg-emerald-100 border-emerald-400 text-emerald-900'
+                      : 'bg-orange-100 border-orange-400 text-orange-900'
+                  }">
+                    ${ui.mathsFeedback.type === 'success' ? '🎉 ' : '💪 '} ${ui.mathsFeedback.msg}
+                  </div>`
+                : ''
+            }
+
+            ${
+              ui.mathsQuestionSolved
+                ? `<div class="mt-5 text-center">
+                     <button
+                       onclick="nextMathsQuestion()"
+                       class="btn-3d btn-green w-full sm:w-auto px-10 py-4 min-h-[60px] rounded-2xl font-display text-2xl font-bold"
+                     >
+                       ${ui.mathsIdx < 4 ? 'Next Question ➡️' : 'Finish & Claim Stars! 🏆'}
+                     </button>
+                   </div>`
+                : `<div class="mt-5">
+                     <!-- Big iPad-Friendly Keypad (min 58px height) -->
+                     <div class="grid grid-cols-6 gap-2.5 max-w-lg mx-auto">
+                       ${[1, 2, 3, 4, 5, 6, 7, 8, 9, 0]
+                         .map(
+                           (num) => `
+                           <button
+                             type="button"
+                             onclick="handleMathsDigit(${num})"
+                             class="btn-3d btn-white min-h-[58px] rounded-2xl font-display text-2xl font-bold hover:bg-sky-50"
+                           >
+                             ${num}
+                           </button>
+                         `
+                         )
+                         .join('')}
+                       <button
+                         type="button"
+                         onclick="handleMathsBackspace()"
+                         class="btn-3d bg-rose-100 border-2 border-rose-300 text-rose-800 min-h-[58px] rounded-2xl font-extrabold text-base col-span-2"
+                         style="box-shadow: 0 5px 0 #fda4af;"
+                       >
+                         ⌫ Erase
+                       </button>
+                     </div>
+
+                     <div class="flex flex-wrap items-center justify-center gap-3 mt-5">
+                       <button
+                         type="button"
+                         onclick="showMathsHint()"
+                         class="btn-3d btn-amber px-5 py-3.5 min-h-[56px] rounded-2xl font-extrabold text-base"
+                       >
+                         💡 Need a Hint?
+                       </button>
+
+                       <button
+                         type="button"
+                         onclick="submitMathsAnswer()"
+                         ${ui.mathsInput === '' ? 'disabled' : ''}
+                         class="btn-3d btn-green px-8 py-3.5 min-h-[56px] rounded-2xl font-display text-xl font-bold flex-1 sm:flex-initial min-w-[200px]"
+                       >
+                         ✅ Check Answer
+                       </button>
+                     </div>
+                   </div>`
+            }
+          </div>
+        </div>
+      `;
+    }
+
+    // ----------------------------------------------------------------------------
+    // SCREEN 3: SPELLING SUPERSTAR CHALLENGE
+    // ----------------------------------------------------------------------------
+    function renderSpellingScreen(today) {
+      if (ui.spellingCompletedBanner) {
+        const b = ui.spellingCompletedBanner;
+        const unlockedBadges =
+          b.starsEarned > 0
+            ? STAR_MILESTONES.filter((m) => b.prevStars < m.stars && b.newTotalStars >= m.stars)
+            : [];
+        return `
+          <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-2xl border-4 border-pink-400 text-center max-w-2xl mx-auto animate-pop">
+            <div class="text-6xl sm:text-7xl mb-3 animate-float">🎤🌟</div>
+            <h2 class="text-3xl sm:text-4xl font-bold text-slate-800">Spelling Superstar</h2>
+
+            ${
+              b.starsEarned > 0
+                ? `<div class="my-6 relative inline-block bg-gradient-to-b from-amber-50 to-yellow-100 border-4 border-amber-400 rounded-3xl px-8 py-5 shadow-lg animate-star-burst">
+                     <span class="absolute -top-3 -left-2 text-2xl animate-sparkle">✨</span>
+                     <span class="absolute -top-3 -right-2 text-2xl animate-sparkle">🌟</span>
+                     <div class="text-xs font-extrabold uppercase tracking-wider text-amber-800">Shiny Stars Earned!</div>
+                     <div class="font-display text-4xl sm:text-5xl font-bold text-amber-600 mt-1">+5 Stars! ⭐⭐⭐⭐⭐</div>
+                     <div class="text-xs font-extrabold text-amber-900 mt-2">Total Stars: ${b.newTotalStars} ⭐</div>
+                   </div>`
+                : `<div class="my-6 inline-block bg-pink-100 border-2 border-pink-300 rounded-2xl px-6 py-3">
+                     <div class="font-bold text-pink-800">Completed Today! Practicing for fun 🌟</div>
+                   </div>`
+            }
+
+            ${
+              unlockedBadges.length > 0
+                ? `<div class="mb-6 bg-gradient-to-r from-purple-100 via-pink-100 to-amber-100 border-2 border-purple-400 rounded-2xl p-4 animate-star-burst">
+                     <div class="text-xs font-extrabold uppercase tracking-wider text-purple-800 mb-1">🏅 New Badge Unlocked!</div>
+                     ${unlockedBadges
+                       .map((badge) => {
+                         const note = getMilestoneRewardNote(badge.stars);
+                         return `
+                           <div class="font-display text-xl font-bold text-purple-950">${badge.icon} ${badge.title} (${badge.stars} ⭐)</div>
+                           ${note ? `<div class="text-xs font-extrabold text-purple-800 mt-1">🎁 Reward: ${note}</div>` : ''}
+                         `;
+                       })
+                       .join('')}
+                   </div>`
+                : ''
+            }
+
+            ${
+              b.leveledUp
+                ? `<div class="mb-6 bg-purple-100 border-2 border-purple-400 rounded-2xl p-4 text-purple-900 font-extrabold">
+                     🎉 LEVEL UP! Spelling Superstar moved up to ${SPELLING_LEVEL_INFO[b.newLevel].name}!
+                   </div>`
+                : ''
+            }
+
+            <div class="grid grid-cols-2 gap-4 max-w-sm mx-auto mb-6">
+              <div class="bg-slate-50 rounded-2xl p-3 border border-slate-200">
+                <div class="text-xs font-bold text-slate-500">First-Try Spells</div>
+                <div class="font-display text-2xl font-bold text-emerald-600">${b.firstTryCount} / 3</div>
+              </div>
+              <div class="bg-slate-50 rounded-2xl p-3 border border-slate-200">
+                <div class="text-xs font-bold text-slate-500">Total Stars</div>
+                <div class="font-display text-2xl font-bold text-amber-600">${appState.stars} ⭐</div>
+              </div>
+            </div>
+
+            <button
+              onclick="ui.screen='home'; render();"
+              class="btn-3d btn-pink px-8 py-4 min-h-[60px] rounded-2xl font-display text-xl font-bold w-full sm:w-auto"
+            >
+              🏠 Back to Brain Hub
+            </button>
+          </div>
+        `;
+      }
+
+      const wordObj = ui.spellingWords[ui.spellingIdx];
+      const targetLen = wordObj.word.length;
+      const currentChars =
+        ui.spellingMode === 'tiles'
+          ? ui.selectedTileIds.map((id) => wordObj.tiles.find((t) => t.id === id)?.char || '')
+          : ui.typedLetters;
+
+      const stepDots = Array.from({ length: 3 }, (_, idx) => {
+        const done = idx < ui.spellingIdx || (idx === ui.spellingIdx && ui.spellingWordSolved);
+        const current = idx === ui.spellingIdx;
+        return `
+          <div class="w-10 h-10 rounded-full flex items-center justify-center font-display font-bold text-base border-2 ${
+            done
+              ? 'bg-emerald-500 text-white border-emerald-600'
+              : current
+              ? 'bg-pink-500 text-white border-pink-700 scale-110 shadow'
+              : 'bg-slate-100 text-slate-400 border-slate-300'
+          }">
+            ${done ? '✓' : idx + 1}
+          </div>
+        `;
+      }).join('');
+
+      const slotsHtml = Array.from({ length: targetLen }, (_, idx) => {
+        const char = currentChars[idx] || '';
+        const state = ui.spellingFeedback?.letterStates?.[idx];
+        let slotStyle = 'bg-slate-50 border-slate-300 text-slate-800';
+        if (state === 'correct') slotStyle = 'bg-emerald-400 border-emerald-600 text-white';
+        else if (state === 'present') slotStyle = 'bg-amber-300 border-amber-500 text-slate-900';
+        else if (state === 'wrong') slotStyle = 'bg-rose-200 border-rose-400 text-rose-900';
+        else if (char) slotStyle = 'bg-sky-100 border-sky-400 text-sky-900';
+
+        const ghostHint =
+          !char && ui.spellingHintLevel >= 1 && idx === 0
+            ? `<span class="text-slate-300">${wordObj.word[0].toUpperCase()}</span>`
+            : !char && ui.spellingHintLevel >= 2 && idx === 1
+            ? `<span class="text-slate-300">${wordObj.word[1].toUpperCase()}</span>`
+            : '';
+
+        return `
+          <div class="w-13 h-15 sm:w-16 sm:h-16 min-w-[52px] min-h-[58px] rounded-2xl border-b-4 border-2 flex items-center justify-center font-display text-3xl sm:text-4xl font-bold uppercase transition-all ${slotStyle}">
+            ${char ? char.toUpperCase() : ghostHint}
+          </div>
+        `;
+      }).join('');
+
+      const qwertyRows = [
+        ['q', 'w', 'e', 'r', 't', 'y', 'u', 'i', 'o', 'p'],
+        ['a', 's', 'd', 'f', 'g', 'h', 'j', 'k', 'l'],
+        ['z', 'x', 'c', 'v', 'b', 'n', 'm']
+      ];
+
+      return `
+        <div class="max-w-3xl mx-auto animate-pop">
+          <!-- Top Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <button
+              onclick="ui.screen='home'; render();"
+              class="btn-3d btn-white px-4 py-2.5 min-h-[48px] rounded-2xl font-extrabold text-sm"
+            >
+              ← Back
+            </button>
+
+            <div class="flex items-center gap-3">${stepDots}</div>
+
+            ${
+              ui.spellingPracticeMode
+                ? `<span class="bg-emerald-100 text-emerald-800 text-xs font-extrabold px-3 py-1.5 rounded-full">Extra Practice (For Fun!) 🌟</span>`
+                : `<span class="bg-amber-100 text-amber-800 text-xs font-extrabold px-3 py-1.5 rounded-full">Goal: +5 ⭐</span>`
+            }
+          </div>
+
+          <!-- Main Spelling Card -->
+          <div class="bg-white rounded-3xl p-5 sm:p-8 shadow-xl border-4 border-pink-300 ${
+            ui.spellingFeedback && ui.spellingFeedback.type === 'retry' ? 'animate-shake' : ''
+          }">
+            <div class="mb-3">
+              <h2 class="text-2xl sm:text-3xl font-bold text-slate-800">Spelling Superstar</h2>
+            </div>
+            <!-- Word Clue & Audio Button -->
+            <div class="bg-pink-50/90 border-2 border-pink-200 rounded-3xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div class="flex items-center gap-4 text-center sm:text-left">
+                <div class="text-5xl sm:text-6xl bg-white p-3 rounded-2xl shadow-sm border border-pink-100">
+                  ${wordObj.emoji}
+                </div>
+                <div>
+                  <span class="text-xs font-extrabold uppercase tracking-wider text-pink-600">
+                    Word ${ui.spellingIdx + 1} of 3 • ${targetLen} Letters
+                  </span>
+                  <p class="text-base sm:text-lg font-extrabold text-slate-800 mt-0.5">
+                    "${wordObj.clue}"
+                  </p>
+                  ${
+                    !speechEnabled
+                      ? `<p class="text-xs font-extrabold text-purple-700 mt-1">🔇 Muted Clue: Sounds like <strong>${wordObj.phonics}</strong></p>`
+                      : ''
+                  }
+                </div>
+              </div>
+
+              <div class="flex sm:flex-col gap-2 shrink-0">
+                <button
+                  type="button"
+                  onclick="speakSpellingWord(ui.spellingWords[ui.spellingIdx], false)"
+                  class="btn-3d btn-purple px-4 py-3 min-h-[52px] rounded-2xl font-display text-base sm:text-lg font-bold flex items-center justify-center gap-2"
+                >
+                  <span>🔊</span>
+                  <span>Hear Word</span>
+                </button>
+                <button
+                  type="button"
+                  onclick="speakSpellingWord(ui.spellingWords[ui.spellingIdx], true)"
+                  class="btn-3d btn-white px-4 py-2 min-h-[44px] rounded-2xl font-extrabold text-xs sm:text-sm text-purple-700 flex items-center justify-center gap-1.5"
+                >
+                  <span>🐢</span>
+                  <span>Slowly</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Letter Slots -->
+            <div class="my-6 flex flex-wrap justify-center gap-2 sm:gap-3">
+              ${slotsHtml}
+            </div>
+
+            <!-- Feedback Banner -->
+            ${
+              ui.spellingFeedback
+                ? `<div class="my-4 p-3.5 rounded-2xl border-2 text-center font-extrabold text-sm sm:text-base ${
+                    ui.spellingFeedback.type === 'success'
+                      ? 'bg-emerald-100 border-emerald-400 text-emerald-900'
+                      : 'bg-amber-100 border-amber-400 text-amber-900'
+                  }">
+                    ${ui.spellingFeedback.type === 'success' ? '🌟 ' : '💡 '} ${ui.spellingFeedback.msg}
+                  </div>`
+                : ''
+            }
+
+            ${
+              ui.spellingWordSolved
+                ? `<div class="mt-6 text-center">
+                     <button
+                       onclick="nextSpellingWord()"
+                       class="btn-3d btn-green w-full sm:w-auto px-10 py-4 min-h-[60px] rounded-2xl font-display text-2xl font-bold"
+                     >
+                       ${ui.spellingIdx < 2 ? 'Next Word ➡️' : 'Finish & Claim Stars! 🏆'}
+                     </button>
+                   </div>`
+                : `<div>
+                     <div class="flex justify-center mb-4">
+                       <div class="inline-flex bg-slate-100 p-1.5 rounded-2xl border border-slate-200">
+                         <button
+                           type="button"
+                           onclick="switchSpellingMode('tiles')"
+                           class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all ${
+                             ui.spellingMode === 'tiles'
+                               ? 'bg-white text-pink-600 shadow-sm'
+                               : 'text-slate-500 hover:text-slate-700'
+                           }"
+                         >
+                           🧩 Letter Tiles
+                         </button>
+                         <button
+                           type="button"
+                           onclick="switchSpellingMode('keyboard')"
+                           class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all ${
+                             ui.spellingMode === 'keyboard'
+                               ? 'bg-white text-pink-600 shadow-sm'
+                               : 'text-slate-500 hover:text-slate-700'
+                           }"
+                         >
+                           ⌨️ Type Letters
+                         </button>
+                       </div>
+                     </div>
+
+                     ${
+                       ui.spellingMode === 'tiles'
+                         ? `<div class="flex flex-wrap justify-center gap-3 my-4">
+                              ${wordObj.tiles
+                                .map((t) => {
+                                  const used = ui.selectedTileIds.includes(t.id);
+                                  return `
+                                    <button
+                                      type="button"
+                                      onclick="tapSpellingTile('${t.id}')"
+                                      class="btn-3d w-15 h-15 sm:w-16 sm:h-16 min-w-[58px] min-h-[58px] rounded-2xl font-display text-2xl sm:text-3xl font-bold uppercase transition-all ${
+                                        used
+                                          ? 'bg-slate-200 text-slate-400 border-2 border-slate-300 opacity-50'
+                                          : 'btn-amber text-white'
+                                      }"
+                                    >
+                                      ${t.char}
+                                    </button>
+                                  `;
+                                })
+                                .join('')}
+                            </div>`
+                         : `<div class="space-y-2 my-4 max-w-xl mx-auto">
+                              ${qwertyRows
+                                .map(
+                                  (row) => `
+                                  <div class="flex justify-center gap-1 sm:gap-1.5">
+                                    ${row
+                                      .map(
+                                        (ch) => `
+                                        <button
+                                          type="button"
+                                          onclick="typeSpellingChar('${ch}')"
+                                          class="btn-3d btn-white w-8 sm:w-11 min-h-[52px] rounded-xl font-display text-lg sm:text-xl font-bold uppercase hover:bg-pink-50"
+                                        >
+                                          ${ch}
+                                        </button>
+                                      `
+                                      )
+                                      .join('')}
+                                  </div>
+                                `
+                                )
+                                .join('')}
+                            </div>`
+                     }
+
+                     <div class="flex flex-wrap items-center justify-center gap-2.5 mt-5">
+                       <button
+                         type="button"
+                         onclick="backspaceSpelling()"
+                         class="btn-3d bg-rose-100 border-2 border-rose-300 text-rose-800 px-4 py-3 min-h-[56px] rounded-2xl font-extrabold text-sm"
+                         style="box-shadow: 0 5px 0 #fda4af;"
+                       >
+                         ⌫ Undo
+                       </button>
+
+                       <button
+                         type="button"
+                         onclick="showSpellingHint()"
+                         class="btn-3d btn-amber px-4 py-3 min-h-[56px] rounded-2xl font-extrabold text-sm"
+                       >
+                         💡 Hint
+                       </button>
+
+                       <button
+                         type="button"
+                         onclick="submitSpellingAnswer()"
+                         ${currentChars.length < targetLen ? 'disabled' : ''}
+                         class="btn-3d btn-green px-7 py-3.5 min-h-[56px] rounded-2xl font-display text-xl font-bold flex-1 sm:flex-initial min-w-[190px]"
+                       >
+                         ✅ Check Spelling
+                       </button>
+                     </div>
+                   </div>`
+            }
+          </div>
+        </div>
+      `;
+    }
+
+    // ----------------------------------------------------------------------------
+    // SCREEN 4: PARENT GATE
+    // ----------------------------------------------------------------------------
+    function renderParentGateScreen() {
+      return `
+        <div class="max-w-md mx-auto bg-white rounded-3xl p-6 sm:p-8 shadow-xl border-2 border-slate-200 text-center animate-pop">
+          <div class="text-5xl mb-2">🔒</div>
+          <h2 class="text-2xl font-bold text-slate-800">Parent Zone Check</h2>
+          <p class="text-sm font-semibold text-slate-600 mt-1">
+            Quick grown-up check before opening settings & progress logs:
+          </p>
+
+          <div class="bg-slate-100 rounded-2xl p-4 my-5">
+            <div class="text-xs font-bold uppercase text-slate-500">Enter Parent PIN or Solve</div>
+            <div class="font-display text-2xl font-bold text-slate-800 mt-1">14 + 9 = ?</div>
+            <div class="text-xs text-slate-400 mt-1">(Answer: 23 or your 4-digit PIN)</div>
+          </div>
+
+          <input
+            type="password"
+            inputmode="numeric"
+            value="${ui.gateInput}"
+            oninput="ui.gateInput = this.value"
+            placeholder="Enter PIN or answer..."
+            class="w-full text-center font-display text-2xl font-bold border-2 border-slate-300 focus:border-sky-500 rounded-2xl py-3 outline-none mb-3"
+          />
+
+          ${ui.gateError ? `<p class="text-rose-600 text-xs font-extrabold mb-3">${ui.gateError}</p>` : ''}
+
+          <div class="flex gap-3">
+            <button
+              onclick="ui.screen='home'; render();"
+              class="btn-3d btn-white flex-1 py-3.5 rounded-2xl font-extrabold"
+            >
+              Cancel
+            </button>
+            <button
+              onclick="verifyParentGate()"
+              class="btn-3d btn-blue flex-1 py-3.5 rounded-2xl font-extrabold"
+            >
+              Unlock
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // ----------------------------------------------------------------------------
+    // SCREEN 5: PARENT CONTROLS DASHBOARD
+    // ----------------------------------------------------------------------------
+    function renderParentDashboardScreen() {
+      const mathsSessions = appState.history.filter((h) => h.challenge === 'Maths Hero');
+      const spellingSessions = appState.history.filter((h) => h.challenge === 'Spelling Superstar');
+
+      const avgMathsAcc = mathsSessions.length
+        ? Math.round(mathsSessions.reduce((acc, s) => acc + s.accuracy, 0) / mathsSessions.length)
+        : 0;
+      const avgSpellingAcc = spellingSessions.length
+        ? Math.round(spellingSessions.reduce((acc, s) => acc + s.accuracy, 0) / spellingSessions.length)
+        : 0;
+
+      const uniqueDays = new Set(appState.history.map((h) => h.date)).size;
+
+      return `
+        <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-xl border-2 border-slate-200 animate-pop">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200">
+            <div>
+              <h2 class="text-2xl font-bold text-slate-800">👨‍👩‍👦 Parent Controls & Progress</h2>
+              <p class="text-xs sm:text-sm font-semibold text-slate-500">
+                Active Training Date: <strong class="text-slate-700">${formatFriendlyDate(appState.activeDate)}</strong>
+              </p>
+            </div>
+            <button
+              onclick="ui.screen='home'; render();"
+              class="btn-3d btn-blue px-5 py-2.5 rounded-2xl font-extrabold text-sm"
+            >
+              ← Back to Jackson's App
+            </button>
+          </div>
+
+          ${
+            ui.parentToast
+              ? `<div class="my-4 bg-emerald-100 border-2 border-emerald-400 text-emerald-900 px-4 py-3 rounded-2xl text-sm font-extrabold">
+                   ✅ ${ui.parentToast}
+                 </div>`
+              : ''
+          }
+
+          <div class="flex flex-wrap gap-2 my-4">
+            ${[
+              { id: 'overview', label: '📊 Progress & Testing' },
+              { id: 'levels', label: '🎚️ Difficulty Levels' },
+              { id: 'words', label: '📝 Edit Spelling Lists' },
+              { id: 'history', label: '📜 Answer History' },
+              { id: 'backup', label: '💾 Backup & PIN' }
+            ]
+              .map(
+                (t) => `
+                <button
+                  onclick="ui.parentTab='${t.id}'; render();"
+                  class="px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold transition-all ${
+                    ui.parentTab === t.id
+                      ? 'bg-slate-800 text-white shadow'
+                      : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                  }"
+                >
+                  ${t.label}
+                </button>
+              `
+              )
+              .join('')}
+          </div>
+
+          ${ui.parentTab === 'overview' ? renderParentOverviewTab(uniqueDays, avgMathsAcc, avgSpellingAcc) : ''}
+          ${ui.parentTab === 'levels' ? renderParentLevelsTab() : ''}
+          ${ui.parentTab === 'words' ? renderParentWordsTab() : ''}
+          ${ui.parentTab === 'history' ? renderParentHistoryTab() : ''}
+          ${ui.parentTab === 'backup' ? renderParentBackupTab() : ''}
+        </div>
+      `;
+    }
+
+    function renderParentOverviewTab(uniqueDays, avgMathsAcc, avgSpellingAcc) {
+      const recent7 = [...appState.history].slice(0, 7).reverse();
+
+      return `
+        <div class="space-y-6 mt-4">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+            <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4">
+              <div class="text-xs font-extrabold text-amber-700 uppercase">Total Stars</div>
+              <div class="font-display text-3xl font-bold text-amber-600 mt-1">${appState.stars} ⭐</div>
+            </div>
+            <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-4">
+              <div class="text-xs font-extrabold text-sky-700 uppercase">Days Active</div>
+              <div class="font-display text-3xl font-bold text-sky-700 mt-1">${uniqueDays}</div>
+            </div>
+            <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4">
+              <div class="text-xs font-extrabold text-emerald-700 uppercase">Maths 1st-Try %</div>
+              <div class="font-display text-3xl font-bold text-emerald-700 mt-1">${avgMathsAcc}%</div>
+            </div>
+            <div class="bg-pink-50 border-2 border-pink-200 rounded-2xl p-4">
+              <div class="text-xs font-extrabold text-pink-700 uppercase">Spelling 1st-Try %</div>
+          <!-- Day Simulation & Testing Controls -->
+          <div class="bg-indigo-50 border-2 border-indigo-200 rounded-2xl p-4 sm:p-5">
+            <h3 class="font-bold text-indigo-950 text-base">🧪 Testing & Daily Schedule Controls</h3>
+            <p class="text-xs sm:text-sm font-semibold text-indigo-800 mt-1">
+              Want to test tomorrow's fresh questions or replay today's star rewards right now? Use these controls:
+            </p>
+            <div class="flex flex-wrap gap-3 mt-4">
+              <button
+                onclick="simulateNextDay()"
+                class="btn-3d btn-purple px-5 py-3 rounded-2xl text-sm font-extrabold"
+              >
+                ⏭️ Simulate Next Day (Advance to Tomorrow)
+              </button>
+              <button
+                onclick="resetTodayChallengesOnly()"
+                class="btn-3d btn-white px-5 py-3 rounded-2xl text-sm font-extrabold"
+              >
+                🔄 Reset Today's Challenges
+              </button>
+            </div>
+          </div>
+
+          ${renderActivitiesCard()}
+
+          <!-- Child profile -->
+          <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="font-bold text-slate-800 text-base">👤 Child Profile</h3>
+              <p class="text-xs sm:text-sm font-semibold text-slate-600">${appState.childName || 'Jackson'} · ${appState.yearGroup != null ? YEAR_GROUPS[appState.yearGroup].label : 'year not set'}</p>
+            </div>
+            <button type="button" onclick="ui.setupFromParent = true; openSetup();" class="btn-3d btn-white px-4 py-2.5 rounded-2xl text-sm font-extrabold">✏️ Change name / year</button>
+          </div>
+
+          <!-- Editable Star Rewards -->
+          <div class="bg-amber-50/80 border-2 border-amber-200 rounded-2xl p-4 sm:p-5">
+            <h3 class="font-bold text-slate-800 text-base">🎁 Star Rewards</h3>
+            <p class="text-xs sm:text-sm font-semibold text-slate-600 mt-0.5 mb-3">
+              Choose how many stars Jackson needs for each reward, and what the reward is. Changes apply straight away and his current star total is kept.
+            </p>
+            <div class="space-y-2.5">
+              ${getMilestoneDraft().map((m, i) => {
+                const esc = (v) => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+                return `
+                  <div class="bg-white border border-amber-200 rounded-xl p-3 space-y-2">
+                    <div class="flex items-center gap-2">
+                      <input id="ms-icon-${i}" type="text" value="${esc(m.icon)}" maxlength="4"
+                        class="w-14 text-center text-2xl border-2 border-slate-200 focus:border-amber-400 rounded-xl py-1 outline-none" aria-label="Icon" />
+                      <input id="ms-title-${i}" type="text" value="${esc(m.title)}" placeholder="Badge name"
+                        class="flex-1 min-w-0 border-2 border-slate-200 focus:border-amber-400 rounded-xl px-3 py-1.5 text-sm font-bold outline-none" />
+                      <div class="flex items-center gap-1 shrink-0">
+                        <input id="ms-stars-${i}" type="number" inputmode="numeric" min="1" max="9999" value="${esc(m.stars)}"
+                          class="w-20 border-2 border-slate-200 focus:border-amber-400 rounded-xl px-2 py-1.5 text-sm font-extrabold text-center outline-none" aria-label="Stars needed" />
+                        <span class="text-lg">⭐</span>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <span class="text-lg">🎁</span>
+                      <input id="ms-reward-${i}" type="text" value="${esc(m.reward)}" placeholder="Reward, e.g. Choose a park trip"
+                        class="flex-1 min-w-0 border-2 border-slate-200 focus:border-amber-400 rounded-xl px-3 py-1.5 text-sm font-semibold outline-none" />
+                      <button type="button" onclick="removeMilestoneRow(${i})"
+                        class="btn-3d btn-white px-3 py-1.5 rounded-xl text-xs font-extrabold shrink-0" title="Remove this reward">🗑️</button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+            <div class="flex flex-wrap gap-2.5 mt-4">
+              <button type="button" onclick="saveMilestoneDraft()" class="btn-3d btn-amber px-5 py-2.5 rounded-2xl text-sm font-extrabold">💾 Save Rewards</button>
+              <button type="button" onclick="addMilestoneRow()" class="btn-3d btn-white px-4 py-2.5 rounded-2xl text-sm font-extrabold">➕ Add Reward</button>
+              <button type="button" onclick="discardMilestoneDraft()" class="btn-3d btn-white px-4 py-2.5 rounded-2xl text-sm font-extrabold">↩️ Undo Changes</button>
+              <button type="button" onclick="resetMilestonesToDefault()" class="btn-3d btn-white px-4 py-2.5 rounded-2xl text-sm font-extrabold">🔄 Reset to Defaults</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderParentLevelsTab() {
+      return `
+        <div class="space-y-6 mt-4">
+          <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4 flex items-center justify-between gap-4">
+            <div>
+              <h3 class="font-bold text-emerald-950">Adaptive Comfort-Zone Auto-Progression</h3>
+              <p class="text-xs sm:text-sm font-semibold text-emerald-800">
+                Automatically advances Jackson to the next level after 3 high-accuracy daily challenges!
+              </p>
+            </div>
+            <button
+              onclick="appState.autoProgress = !appState.autoProgress; saveState(); render();"
+              class="px-5 py-2.5 rounded-2xl font-extrabold text-sm transition-all ${
+                appState.autoProgress ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-600'
+              }"
+            >
+              ${appState.autoProgress ? 'ON ✅' : 'OFF'}
+            </button>
+          </div>
+
+          <div class="bg-sky-50/70 border-2 border-sky-200 rounded-2xl p-5">
+            <h3 class="font-bold text-lg text-slate-800 mb-3">🦸‍♂️ Maths Hero Difficulty Level</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-5 gap-2.5">
+              ${[1, 2, 3, 4, 5, 6, 7, 8, 9]
+                .map(
+                  (lvl) => `
+                  <button
+                    onclick="appState.mathsLevel = ${lvl}; saveState(); render();"
+                    class="p-3 rounded-2xl border-2 text-left transition-all ${
+                      appState.mathsLevel === lvl
+                        ? 'bg-sky-600 text-white border-sky-700 shadow-md'
+                        : 'bg-white text-slate-700 border-slate-200 hover:border-sky-300'
+                    }"
+                  >
+                    <div class="font-display font-bold text-base">Level ${lvl}</div>
+                    <div class="text-[11px] font-semibold mt-1 opacity-90">${MATHS_LEVEL_INFO[lvl].desc}</div>
+                  </button>
+                `
+                )
+                .join('')}
+            </div>
+          </div>
+
+          <div class="bg-pink-50/70 border-2 border-pink-200 rounded-2xl p-5">
+            <h3 class="font-bold text-lg text-slate-800 mb-3">🎤 Spelling Superstar Difficulty Level</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-5 gap-2.5">
+              ${[1, 2, 3, 4, 5, 6, 7, 8]
+                .map(
+                  (lvl) => `
+                  <button
+                    onclick="appState.spellingLevel = ${lvl}; saveState(); render();"
+                    class="p-3 rounded-2xl border-2 text-left transition-all ${
+                      appState.spellingLevel === lvl
+                        ? 'bg-pink-600 text-white border-pink-700 shadow-md'
+                        : 'bg-white text-slate-700 border-slate-200 hover:border-pink-300'
+                    }"
+                  >
+                    <div class="font-display font-bold text-base">Level ${lvl}</div>
+                    <div class="text-[11px] font-semibold mt-1 opacity-90">${SPELLING_LEVEL_INFO[lvl].desc}</div>
+                  </button>
+                `
+                )
+                .join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderParentWordsTab() {
+      const lvlWords = appState.spellingLists[ui.selectedEditLevel] || [];
+
+      return `
+        <div class="space-y-6 mt-4">
+          <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4 sm:p-5">
+            <h3 class="font-bold text-slate-800 text-base mb-3">➕ Add a Custom Spelling Word</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+              <input
+                type="text"
+                placeholder="Word (e.g. space)"
+                value="${ui.newWordText}"
+                oninput="ui.newWordText = this.value"
+                class="border-2 border-slate-300 rounded-xl px-3 py-2 text-sm font-bold"
+              />
+              <input
+                type="text"
+                placeholder="Emoji (e.g. 🚀)"
+                value="${ui.newWordEmoji}"
+                oninput="ui.newWordEmoji = this.value"
+                class="border-2 border-slate-300 rounded-xl px-3 py-2 text-sm font-bold"
+              />
+              <select
+                onchange="ui.newWordTarget = this.value"
+                class="border-2 border-slate-300 rounded-xl px-3 py-2 text-sm font-bold bg-white"
+              >
+                <option value="priority" ${ui.newWordTarget === 'priority' ? 'selected' : ''}>Next Challenge (Priority)</option>
+                <option value="1" ${ui.newWordTarget === '1' ? 'selected' : ''}>Add to Level 1</option>
+                <option value="2" ${ui.newWordTarget === '2' ? 'selected' : ''}>Add to Level 2</option>
+                <option value="3" ${ui.newWordTarget === '3' ? 'selected' : ''}>Add to Level 3</option>
+                <option value="4" ${ui.newWordTarget === '4' ? 'selected' : ''}>Add to Level 4</option>
+                <option value="5" ${ui.newWordTarget === '5' ? 'selected' : ''}>Add to Level 5</option>
+                <option value="6" ${ui.newWordTarget === '6' ? 'selected' : ''}>Add to Level 6</option>
+                <option value="7" ${ui.newWordTarget === '7' ? 'selected' : ''}>Add to Level 7</option>
+                <option value="8" ${ui.newWordTarget === '8' ? 'selected' : ''}>Add to Level 8</option>
+
+              </select>
+              <button
+                onclick="addCustomSpellingWord()"
+                class="btn-3d btn-green rounded-xl py-2 px-4 text-sm font-extrabold"
+              >
+                Add Word
+              </button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2.5">
+              <input
+                type="text"
+                placeholder="Optional kid clue (e.g. Where rockets fly!)"
+                value="${ui.newWordClue}"
+                oninput="ui.newWordClue = this.value"
+                class="border-2 border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold"
+              />
+              <input
+                type="text"
+                placeholder="Optional read-aloud sentence"
+                value="${ui.newWordSentence}"
+                oninput="ui.newWordSentence = this.value"
+                class="border-2 border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold"
+              />
+            </div>
+          </div>
+
+          ${
+            (appState.priorityWords || []).length > 0
+              ? `<div class="bg-purple-50 border-2 border-purple-200 rounded-2xl p-4">
+                   <h4 class="font-bold text-purple-900 text-sm mb-2">⭐ Priority Practice Queue (Appears Next)</h4>
+                   <div class="flex flex-wrap gap-2">
+                     ${appState.priorityWords
+                       .map(
+                         (w, idx) => `
+                         <span class="bg-white border border-purple-300 px-3 py-1.5 rounded-xl text-xs font-extrabold flex items-center gap-2">
+                           <span>${w.emoji} ${w.word}</span>
+                           <button onclick="removeSpellingWord('priority', ${idx})" class="text-rose-500 hover:text-rose-700">✕</button>
+                         </span>
+                       `
+                       )
+                       .join('')}
+                   </div>
+                 </div>`
+              : ''
+          }
+
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-3">
+              <span class="text-sm font-extrabold text-slate-700">View Level List:</span>
+              ${[1, 2, 3, 4, 5, 6, 7, 8]
+                .map(
+                  (lvl) => `
+                  <button
+                    onclick="ui.selectedEditLevel = ${lvl}; render();"
+                    class="px-3 py-1.5 rounded-xl text-xs font-extrabold ${
+                      ui.selectedEditLevel === lvl ? 'bg-pink-600 text-white' : 'bg-slate-100 text-slate-600'
+                    }"
+                  >
+                    Level ${lvl}
+                  </button>
+                `
+                )
+                .join('')}
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">
+              ${lvlWords
+                .map(
+                  (w, idx) => `
+                  <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex items-center justify-between gap-2">
+                    <div>
+                      <div class="font-extrabold text-slate-800 text-sm">${w.emoji} ${w.word}</div>
+                      <div class="text-[11px] text-slate-500 line-clamp-1">${w.clue}</div>
+                    </div>
+                    <button
+                      onclick="removeSpellingWord(${ui.selectedEditLevel}, ${idx})"
+                      class="text-xs font-bold text-rose-500 hover:text-rose-700 px-2 py-1"
+                    >
+                      Remove
+                    </button>
+                  </div>
+                `
+                )
+                .join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderParentHistoryTab() {
+      if (appState.history.length === 0) {
+        return `
+          <div class="text-center py-10 text-slate-500 font-bold">
+            No history logged yet. Once Jackson finishes a daily challenge, every question and answer will appear here!
+          </div>
+        `;
+      }
+
+      return `
+        <div class="space-y-4 mt-4 max-h-[520px] overflow-y-auto pr-1">
+          ${appState.history
+            .map(
+              (entry) => `
+              <div class="border-2 border-slate-200 rounded-2xl p-4 bg-slate-50/70">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-200">
+                  <div class="flex items-center gap-2">
+                    <span class="text-xl">${entry.challenge === 'Maths Hero' ? '🦸‍♂️' : '🎤'}</span>
+                    <div>
+                      <div class="font-bold text-slate-800 text-sm sm:text-base">
+                        ${entry.challenge} (Level ${entry.level})
+                      </div>
+                      <div class="text-xs font-bold text-slate-500">${formatFriendlyDate(entry.date)}</div>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="bg-emerald-100 text-emerald-800 text-xs font-extrabold px-2.5 py-1 rounded-full">
+                      ${entry.firstTryCount}/${entry.totalItems} 1st-Try (${entry.accuracy}%)
+                    </span>
+                    <span class="bg-amber-100 text-amber-800 text-xs font-extrabold px-2.5 py-1 rounded-full">
+                      ${entry.starsEarned > 0 ? `+${entry.starsEarned} ⭐` : 'Extra Practice'}
+                    </span>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-3">
+                  ${(entry.items || [])
+                    .map((it) => {
+                      if (entry.challenge === 'Maths Hero') {
+                        return `
+                          <div class="bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs flex items-center justify-between">
+                            <span class="font-bold text-slate-700">${it.prompt} → <strong>${it.correctAnswer}</strong></span>
+                            <span class="font-extrabold ${it.firstTryCorrect ? 'text-emerald-600' : 'text-amber-600'}">
+                              ${it.firstTryCorrect ? '1st Try ✓' : `${it.attempts} tries`} ${it.hintUsed ? '💡' : ''}
+                            </span>
+                          </div>
+                        `;
+                      } else {
+                        return `
+                          <div class="bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs flex items-center justify-between">
+                            <span class="font-bold text-slate-700 uppercase">Word: <strong>${it.word}</strong></span>
+                            <span class="font-extrabold ${it.firstTryCorrect ? 'text-emerald-600' : 'text-amber-600'}">
+                              ${it.firstTryCorrect ? '1st Try ✓' : `${it.attempts} tries`} ${it.hintUsed ? '💡' : ''}
+                            </span>
+                          </div>
+                        `;
+                      }
+                    })
+                    .join('')}
+                </div>
+              </div>
+            `
+            )
+            .join('')}
+        </div>
+      `;
+    }
+
+    function renderParentBackupTab() {
+      return `
+        <div class="space-y-6 mt-4">
+          <!-- Custom 4-Digit Parent PIN -->
+          <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-4 sm:p-5">
+            <h3 class="font-bold text-slate-800 text-base">🔑 Custom 4-Digit Parent PIN</h3>
+            <p class="text-xs sm:text-sm font-semibold text-slate-600 mt-1">
+              Current PIN: <strong class="text-slate-800">${appState.parentPin || '1234'}</strong> (Math check 14 + 9 = 23 also works as a backup).
+            </p>
+            <div class="flex flex-wrap gap-3 mt-3 max-w-sm">
+              <input
+                type="text"
+                inputmode="numeric"
+                maxlength="4"
+                placeholder="New 4-digit PIN"
+                value="${ui.newPinInput}"
+                oninput="ui.newPinInput = this.value"
+                class="border-2 border-slate-300 rounded-xl px-3.5 py-2 text-sm font-bold w-40"
+              />
+              <button
+                onclick="updateParentPin()"
+                class="btn-3d btn-blue px-5 py-2 rounded-xl text-sm font-extrabold"
+              >
+                Save PIN
+              </button>
+            </div>
+          </div>
+
+          <!-- Export / Backup Progress -->
+          <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-4 sm:p-5">
+            <h3 class="font-bold text-sky-950 text-base">📤 Save Progress Backup</h3>
+            <p class="text-xs sm:text-sm font-semibold text-sky-800 mt-1">
+              Because Jackson's stars and history are stored on this iPad, save a backup copy whenever you update the app or switch iPads:
+            </p>
+            <div class="flex flex-wrap gap-3 mt-4">
+              <button
+                onclick="copyBackupToClipboard()"
+                class="btn-3d btn-blue px-5 py-3 rounded-2xl text-sm font-extrabold"
+              >
+                📋 Copy Backup Code
+              </button>
+              <button
+                onclick="downloadBackupFile()"
+                class="btn-3d btn-white px-5 py-3 rounded-2xl text-sm font-extrabold"
+              >
+                ⬇️ Download .JSON File
+              </button>
+            </div>
+          </div>
+
+          <!-- Restore Progress -->
+          <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4 sm:p-5">
+            <h3 class="font-bold text-amber-950 text-base">📥 Restore Progress Backup</h3>
+            <p class="text-xs sm:text-sm font-semibold text-amber-800 mt-1">
+              Paste a previously copied backup code below to restore Jackson's stars, levels, and custom words:
+            </p>
+            <textarea
+              rows="3"
+              placeholder="Paste saved backup JSON code here..."
+              oninput="ui.backupPasteText = this.value"
+              class="w-full border-2 border-amber-300 rounded-2xl p-3 text-xs font-mono mt-3 bg-white"
+            >${ui.backupPasteText}</textarea>
+            <button
+              onclick="restoreBackupFromJson()"
+              class="btn-3d btn-amber px-5 py-2.5 rounded-2xl text-sm font-extrabold mt-2.5"
+            >
+              ♻️ Restore Saved Progress
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // Boot Application
+    ensureTodayEntry();
+    render();
+  </script>
+</body>
+</html>
